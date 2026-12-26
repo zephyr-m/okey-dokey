@@ -1,0 +1,13 @@
+partdown 3
+part "Оранжевый светодиод 3 мм" {
+  mass 0.2 g
+  color "#ff9a2e"
+  bought
+  designation "Оранжевый, 3 мм, матовый, с резистором 1 кОм"
+  sketch half_view on xz { half = path([0, -0.9 mm], line([1.85 mm, -0.9 mm]), line([1.85 mm, 0]), line([1.5 mm, 0]), line([1.5 mm, 3 mm]), arc([0, 4.5 mm], center: [0, 3 mm], way: ccw)) }
+  lens = revolve(half_view, axis: y)
+  sketch legs_plan on xy(-0.9 mm) { legs = repeat(circle(d: 0.5 mm), at: [[1.27 mm, 0], [-1.27 mm, 0]]) }
+  legs = extrude(legs_plan, 2 mm, down: true)
+  color legs "#c9ced3"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

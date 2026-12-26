@@ -1,0 +1,11 @@
+partdown 3
+part "Контакт плюс" {
+  mass 1 g
+  color "#c9ced3"
+  bought
+  designation "Плоская контактная пластина под 18650, 10 x 14 мм"
+  // rough: подбери по размеру. Стоит за воротником, до неё достаёт только выступающий плюс.
+  sketch plate_view on xz { plate = rect(10 mm, 13.8 mm) + rect(3 mm, 3 mm, center: [0, 8.3 mm]) }
+  plate = extrude(plate_view, 0.5 mm)
+  frame back = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

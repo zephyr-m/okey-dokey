@@ -2,12 +2,9 @@ partdown 3
 part "Планка шва" {
   material "PETG"
   color "#3c4148"
-  made by print(walls: 3, infill: 100)
+  made by print(walls: 3, infill: 100, supports: true)
   or made by print(process: "SLS"), material "PA12"
-  param strip_w = 14 mm in 10..18 mm "Ширина"
-  // Приклеена к правой половине, левая заходит на неё. Держит шов на спине ровно.
-  sketch profile on yz { band = polygon([[-33 mm, 66.5 mm], [-28 mm, 69.4 mm], [-23 mm, 71.45 mm], [-18 mm, 73.05 mm], [-13 mm, 74.3 mm], [-8 mm, 75.3 mm], [-3 mm, 76 mm], [2 mm, 76.35 mm], [5 mm, 76.45 mm], [5 mm, 74.65 mm], [2 mm, 74.55 mm], [-3 mm, 74.20 mm], [-8 mm, 73.50 mm], [-13 mm, 72.50 mm], [-18 mm, 71.25 mm], [-23 mm, 69.65 mm], [-28 mm, 67.60 mm], [-33 mm, 64.70 mm]]) }
-  strip = extrude(profile, strip_w, both: true)
+  // Четыре вилки защёлкиваются в петли на крыльях, клей не нужен.
+  body = import("seam_strip_shape.stl")
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(origin: [strip_w / 2, -10 mm, 73 mm], z: [1, 0, 0])
 }

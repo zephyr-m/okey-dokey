@@ -1,10 +1,13 @@
 partdown 3
 part "Аккумулятор 18650" {
-  mass 48 g
+  mass 50 g
   color "#2f63c4"
   bought
-  designation "18650 с платой защиты, 2500 мА·ч или больше"
-  sketch cell_view on xz(23.5 mm) { can = circle(d: 18.4 mm, center: [-6.5 mm, 24.1 mm]) }
-  can = extrude(cell_view, 68.5 mm, down: true)
+  designation "18650 с платой защиты и выступающим плюсом, до 70 мм, например KeepPower 3500 мАч 69,1 мм"
+  sketch cell_view on xz(23.8 mm) { can = circle(d: 18.6 mm, center: [0, 20.5 mm]) }
+  can = extrude(cell_view, 67.9 mm, down: true)
+  sketch plus_view on xz(-44 mm) { plus = circle(d: 6 mm, center: [0, 20.5 mm]) }
+  plus = extrude(plus_view, 1.28 mm, down: true)
+  color plus "#d9dde1"
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

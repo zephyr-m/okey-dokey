@@ -6,7 +6,7 @@ part "Левая половина панциря" {
   or made by print(process: "SLS"), material "PA12"
   let rim_points = [[0 mm, 47.4 mm], [10.7 mm, 46.6 mm], [17.7 mm, 44.8 mm], [24.3 mm, 41.8 mm], [30.2 mm, 37.6 mm], [35.2 mm, 32.3 mm], [38 mm, 25.8 mm], [39.3 mm, 18.7 mm], [40.6 mm, 11.6 mm], [41.9 mm, 4.4 mm], [42.9 mm, -2.7 mm], [42.7 mm, -10 mm], [41.4 mm, -17.1 mm], [38.9 mm, -23.9 mm], [34.4 mm, -29.4 mm], [28.9 mm, -34.1 mm], [23.5 mm, -38.9 mm], [17.9 mm, -43.4 mm], [10.9 mm, -45.4 mm], [0 mm, -46.2 mm], [-10.9 mm, -45.4 mm], [-17.9 mm, -43.4 mm], [-23.5 mm, -38.9 mm], [-28.9 mm, -34.1 mm], [-34.4 mm, -29.4 mm], [-38.9 mm, -23.9 mm], [-41.4 mm, -17.1 mm], [-42.7 mm, -10 mm], [-42.9 mm, -2.7 mm], [-41.9 mm, 4.4 mm], [-40.6 mm, 11.6 mm], [-39.3 mm, 18.7 mm], [-38 mm, 25.8 mm], [-35.2 mm, 32.3 mm], [-30.2 mm, 37.6 mm], [-24.3 mm, 41.8 mm], [-17.7 mm, 44.8 mm], [-10.7 mm, 46.6 mm]]
 
-  // Форма из 3D-студии, та же, что на фото.
+  // Форма из 3D-студии, та же, что на фото. В ней уже есть половина окна USB-C и две петли под планку шва.
   skin = import("elytra_left_shape.stl")
 
   // Место под дно шасси: панцирь накрывает его сверху.
@@ -21,20 +21,11 @@ part "Левая половина панциря" {
     side_foot = rect(15.299999999999997 mm, 7 mm, center: [-41.35 mm, -20.5 mm])
   }
   feet = extrude(feet_plan, 5.4 mm)
-  sketch pilots_up on xy(16.4 mm) {
+  sketch pilots_up on xy(18 mm) {
     a = circle(d: 2.5 mm, center: [-27.5 mm, 35 mm])
     b = circle(d: 2.5 mm, center: [-37 mm, -20.5 mm])
   }
-  screw_holes = cut(pilots_up, depth: 4.4 mm)
-
-  // Плоская площадка и окно под выключатель.
-  sketch switch_pad on xz(-61.4 mm) { pad = rect(17 mm, 13 mm, center: [-9.2 mm, 40 mm]) }
-  pad = extrude(switch_pad, 2 mm)
-  sketch bezel_view on xz(-61.4 mm) { bezel = rect(15.6 mm, 11.2 mm, center: [-9.2 mm, 40 mm]) }
-  bezel_seat = cut(bezel_view, depth: 5 mm)
-  sketch switch_view on xz(-55 mm) { window = rect(13.8 mm, 8.8 mm, center: [-9.2 mm, 40 mm]) }
-  switch_window = cut(switch_view, depth: 12 mm)
-
+  screw_holes = cut(pilots_up, depth: 6 mm)
 
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(origin: [-0.2 mm, 10 mm, 40 mm], z: [1, 0, 0])

@@ -1,0 +1,10 @@
+partdown 3
+part "Корпус кнопки" {
+  material "PETG"
+  color "#121317"
+  made by print(walls: 3, infill: 100, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+  // Защёлкивается в крыло изнутри и направляет мягкую кнопку.
+  body = import("button_ring_shape.stl")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

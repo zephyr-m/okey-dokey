@@ -1,0 +1,17 @@
+partdown 3
+part "Кнопка с фиксацией 8 × 8" {
+  mass 1.5 g
+  color "#1b1d20"
+  bought
+  designation "C&K PS-2206-L NS или такая же: 8 x 8 x 13,5 мм, DPDT, с фиксацией"
+  // rough: показана отжатой. Высота корпуса 8,5 мм принята, проверь у своей.
+  sketch plan on xy { body = rect(8 mm, 8 mm) }
+  body = extrude(plan, 8.5 mm)
+  sketch knob_plan on xy(8.5 mm) { knob = rect(3 mm, 3 mm) }
+  knob = extrude(knob_plan, 5 mm)
+  sketch legs_plan on xy { legs = repeat(rect(0.7 mm, 0.7 mm), at: [[2 mm, 2 mm], [0, 2 mm], [-2 mm, 2 mm], [2 mm, -2 mm], [0, -2 mm], [-2 mm, -2 mm]]) }
+  legs = extrude(legs_plan, 3.5 mm, down: true)
+  color knob "#f2f2f0"
+  color legs "#c9ced3"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

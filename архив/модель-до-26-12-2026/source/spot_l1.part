@@ -1,0 +1,11 @@
+partdown 3
+part "Пятно слева 1" {
+  material "PLA"
+  color "#121317"
+  made by print(walls: 3, infill: 100, supports: true)
+  or made by print(process: "SLA"), material "Resin" (density: 1180 kg/m3)
+  // Вкладыш из 3D-студии, садится в своё углубление на клей.
+  inlay = import("spot_l1_shape.stl")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [-31.98 mm, -20.76 mm, 66.48 mm], z: [0.45515, 0.32587, -0.82864])
+}

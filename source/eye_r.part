@@ -1,11 +1,10 @@
 partdown 3
 part "Правый глаз" {
-  material "PLA"
-  color "#22cdea"
-  made by print(walls: 3, infill: 100, supports: true)
+  material "PETG"
+  color "#4fe0f5"
+  made by print(walls: 2, infill: 100, supports: true)
   or made by print(process: "SLA"), material "Resin" (density: 1180 kg/m3)
-  // Вкладыш из 3D-студии, садится в своё углубление на клей.
-  inlay = import("eye_r_shape.stl")
+  // Прозрачный пластик. Вставляется изнутри: бортик шире отверстия в лице.
+  body = import("eye_r_shape.stl")
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(origin: [19.29 mm, -56.0 mm, 36.39 mm], z: [-0.28446, 0.9078, -0.30819])
 }

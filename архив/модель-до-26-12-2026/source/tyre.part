@@ -1,0 +1,10 @@
+partdown 3
+part "Шина" {
+  material "TPU" (density: 1210 kg/m3)
+  color "#1d1f22"
+  made by print(walls: 3, infill: 30)
+  or bought
+  tread = import("tyre_shape.stl")
+  frame print_bed = place(origin: [7.2 mm, 0, 0], z: [1, 0, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,11 +1,13 @@
 partdown 3
-part "Винт M3 × 6" {
+part "Винт M3 × 8 под шестигранник" {
   material "1018 steel"
-  color "#b9bec4"
+  color "#30343a"
   bought
-  designation "Саморез M3 x 6, полукруглая головка"
-  // Начало координат на головке, стержень идёт вверх по Z.
-  sketch half_view on xz { half = polygon([[0, 0], [2.75 mm, 0], [2.75 mm, 2 mm], [1.5 mm, 2 mm], [1.5 mm, 8 mm], [0, 8 mm]]) }
+  designation "ISO 7380-1 M3 x 8, ключ 2 мм"
+  // Начало координат под головкой, стержень идёт вверх по Z.
+  sketch half_view on xz { half = polygon([[0, -1.65 mm], [1.6 mm, -1.65 mm], [2.85 mm, -0.4 mm], [2.85 mm, 0], [1.5 mm, 0], [1.5 mm, 8 mm], [0, 8 mm]]) }
   screw = revolve(half_view, axis: y)
-  frame head = place(origin: [0, 0, 0], z: [0, 0, 1])
+  sketch key_plan on xy(-0.65 mm) { key = polygon([[1.155 mm, 0], [0.577 mm, 1 mm], [-0.577 mm, 1 mm], [-1.155 mm, 0], [-0.577 mm, -1 mm], [0.577 mm, -1 mm]]) }
+  key = cut(key_plan, depth: 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

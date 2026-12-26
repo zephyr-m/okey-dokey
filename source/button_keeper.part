@@ -1,0 +1,10 @@
+partdown 3
+part "Стопорное колечко кнопки" {
+  material "PETG"
+  color "#f4f4f0"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // Защёлкивается в корпус, чтобы кнопка не выпала внутрь. Белое, проводит свет.
+  body = import("button_keeper_shape.stl")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

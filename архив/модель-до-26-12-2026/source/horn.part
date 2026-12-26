@@ -1,0 +1,13 @@
+partdown 3
+part "Качалка сервы с пальцем" {
+  mass 1 g
+  color "#f2f2f0"
+  bought
+  designation "Качалка из комплекта SG90, палец: саморез M2 x 6"
+  // Начало координат на оси сервы. Палец в 11 мм от неё.
+  sketch arm_view on yz(-2 mm) { arm = slot(from: [0, 0], to: [13 mm, 0], width: 7 mm, end_width: 4 mm) - circle(d: 4.7 mm) }
+  arm = extrude(arm_view, 1.2 mm)
+  sketch pin_view on yz(-6.6 mm) { pin = circle(d: 2 mm, center: [11 mm, 0]) }
+  pin = extrude(pin_view, 5.9 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

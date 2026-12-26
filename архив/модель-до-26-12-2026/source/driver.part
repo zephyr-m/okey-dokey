@@ -1,0 +1,20 @@
+partdown 3
+part "Драйвер ULN2003" {
+  mass 9 g
+  color "#22577a"
+  bought
+  designation "ULN2003, 35 x 32 мм, идёт вместе с мотором"
+  // Центр платы, детали смотрят вверх.
+  sketch plan on xy { board = rect(35 mm, 31.8 mm) - repeat(circle(d: 3 mm), at: [[13.5 mm, 13.5 mm], [-13.5 mm, 13.5 mm], [13.5 mm, -13.5 mm], [-13.5 mm, -13.5 mm]]) }
+  board = extrude(plan, 1.6 mm)
+  sketch chip_plan on xy(1.6 mm) { chip = rect(20 mm, 7 mm, center: [0, 0 mm]) }
+  chip = extrude(chip_plan, 5 mm)
+  sketch plug_plan on xy(1.6 mm) { plug = rect(6 mm, 15 mm, center: [13.5 mm, 0]) }
+  plug = extrude(plug_plan, 8 mm)
+  sketch pins_plan on xy(1.6 mm) { pins = rect(2.5 mm, 10 mm, center: [-14 mm, 0]) }
+  pins = extrude(pins_plan, 8.4 mm)
+  color chip "#1b1d20"
+  color plug "#f2f2f0"
+  color pins "#1b1d20"
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -6,7 +6,7 @@ part "Лицо с рукой для маркера" {
   or made by print(process: "SLS"), material "PA12"
   let rim_points = [[0 mm, 47.4 mm], [10.7 mm, 46.6 mm], [17.7 mm, 44.8 mm], [24.3 mm, 41.8 mm], [30.2 mm, 37.6 mm], [35.2 mm, 32.3 mm], [38 mm, 25.8 mm], [39.3 mm, 18.7 mm], [40.6 mm, 11.6 mm], [41.9 mm, 4.4 mm], [42.9 mm, -2.7 mm], [42.7 mm, -10 mm], [41.4 mm, -17.1 mm], [38.9 mm, -23.9 mm], [34.4 mm, -29.4 mm], [28.9 mm, -34.1 mm], [23.5 mm, -38.9 mm], [17.9 mm, -43.4 mm], [10.9 mm, -45.4 mm], [0 mm, -46.2 mm], [-10.9 mm, -45.4 mm], [-17.9 mm, -43.4 mm], [-23.5 mm, -38.9 mm], [-28.9 mm, -34.1 mm], [-34.4 mm, -29.4 mm], [-38.9 mm, -23.9 mm], [-41.4 mm, -17.1 mm], [-42.7 mm, -10 mm], [-42.9 mm, -2.7 mm], [-41.9 mm, 4.4 mm], [-40.6 mm, 11.6 mm], [-39.3 mm, 18.7 mm], [-38 mm, 25.8 mm], [-35.2 mm, 32.3 mm], [-30.2 mm, 37.6 mm], [-24.3 mm, 41.8 mm], [-17.7 mm, 44.8 mm], [-10.7 mm, 46.6 mm]]
 
-  // Форма из 3D-студии, та же, что на фото.
+  // Форма из 3D-студии, та же, что на фото. За глазами сквозные окна, у виска выемка под кнопку крыла.
   skin = import("visor_shape.stl")
   sketch floor_plan on xy(13.2 mm) { area = (offset(spline(rim_points), 0.3 mm) & rect(82.6 mm, 200 mm)) }
   floor_opening = cut(floor_plan, depth: 10 mm)
@@ -34,7 +34,7 @@ part "Лицо с рукой для маркера" {
   // Две лапки под винты.
   sketch feet_plan on xy(12.1 mm) { feet = repeat(rect(7 mm, 14 mm), at: [[14.5 mm, -44 mm], [-14.5 mm, -44 mm]]) }
   feet = extrude(feet_plan, 5.4 mm)
-  sketch pilots on xy(16.4 mm) { holes = repeat(circle(d: 2.5 mm), at: [[14.5 mm, -40.5 mm], [-14.5 mm, -40.5 mm]]) }
-  screw_holes = cut(pilots, depth: 4.4 mm)
+  sketch pilots on xy(18 mm) { holes = repeat(circle(d: 2.5 mm), at: [[14.5 mm, -40.5 mm], [-14.5 mm, -40.5 mm]]) }
+  screw_holes = cut(pilots, depth: 6 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

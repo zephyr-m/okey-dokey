@@ -1,0 +1,10 @@
+partdown 3
+part "Аккумулятор 18650" {
+  mass 48 g
+  color "#2f63c4"
+  bought
+  designation "18650 с платой защиты, 2500 мА·ч или больше"
+  sketch cell_view on xz(23.5 mm) { can = circle(d: 18.4 mm, center: [-6.5 mm, 24.1 mm]) }
+  can = extrude(cell_view, 68.5 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,9 @@
+partdown 3
+part "Мягкая кнопка" {
+  material "TPU" (density: 1210 kg/m3)
+  color "#f4f4f0"
+  made by print(walls: 2, infill: 100, supports: true)
+  // Белый полупрозрачный TPU, светится насквозь. Бортик 9,7 мм шире отверстия 8,1 мм.
+  body = import("button_cap_shape.stl")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
