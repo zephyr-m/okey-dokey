@@ -14,7 +14,7 @@
 | [source](source) | Исходники модели: детали, сборка, шаги, цены |
 | [knizhechka](knizhechka) | Книжечка в коробку: [PDF, 8 страниц А6](knizhechka/knizhechka-A6.pdf) |
 | [qr](qr) | Наклейка с кодом на брюшко, 25 мм: [PDF в размер](qr/nakleyka-qr-25mm.pdf), SVG, PNG |
-| [video](video) | Ролик сборки и его исходники |
+| [video](video) | [Ролик сборки](video/sborka-korovki.mp4), 2:21, и его исходники |
 | [renders](renders) | Картинки: внутренности, брюшко, глаза, кнопка |
 | [kukolka](kukolka) | Куколка, картонная версия: выкройка на трёх листах А3 |
 | [архив](архив) | Старые версии |
