@@ -104,7 +104,7 @@ footer{background:var(--y);padding:26px var(--pad) 44px;display:grid;gap:8px;fon
 <footer><b>okey-dokey</b><p>Робот готовится к&nbsp;выпуску: на&nbsp;странице 3D‑модель, цены предварительные, файлы откроем вместе с&nbsp;первым рабочим образцом.</p><p>Cyan Labs</p></footer>
 
 <script>
-{const $=s=>document.querySelector(s),all=(s,f)=>document.querySelectorAll(s).forEach(f),MAIL='hello@it-atelier.vision';let color='жёлтый';
+{const $=s=>document.querySelector(s),all=(s,f)=>document.querySelectorAll(s).forEach(f),MAIL='hello@saltic.dev';let color='жёлтый';
 $('#list').innerHTML=[['ESP32','мозг: слушает телефон и ведёт робота'],['Два шаговых мотора','крутят колёса маленькими точными шагами'],['Два драйвера','переводят команды мозга для моторов'],['Сервопривод','поднимает и опускает маркер'],['Аккумулятор 18650','заряжается по USB‑C'],['Шарик-опора','третья точка, чтобы не заваливаться'],['Корпус','две половины спины, лицо с рукой и дно'],['Маркер','обычный, из канцтоваров']].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
 all('[data-c]',b=>b.onclick=()=>{color=b.dataset.c;all('[data-c]',x=>x.setAttribute('aria-pressed',x==b))});
 all('[data-w]',a=>a.addEventListener('click',()=>{all('[name=w]',r=>r.checked=r.value==a.dataset.w)}));
