@@ -1,6 +1,6 @@
 import re
 from playwright.sync_api import sync_playwright as P
-U={'387ac277cad614143573c9787db0e2a2':'qr','4bf775b1b6d73be5bd14ad4f42b832fb':'face','54219e87fafd26ae77c8b4238dad22f6':'press','7d1a5f5110b2861a54b520274e1aa8f6':'phone','2cb8821f0174fff52acbe38ff0e7ea30':'draw','818218470b23f2dc3c1321662cb6641e':'swap','59b9bfcf7cea32fa293a87adbd1925cf':'charge'}
+U={'31fdec4ca3c169326abba9b9507d4181':'qr','4bf775b1b6d73be5bd14ad4f42b832fb':'face','54219e87fafd26ae77c8b4238dad22f6':'press','7d1a5f5110b2861a54b520274e1aa8f6':'phone','2cb8821f0174fff52acbe38ff0e7ea30':'draw','818218470b23f2dc3c1321662cb6641e':'swap','59b9bfcf7cea32fa293a87adbd1925cf':'charge'}
 h='';F=[]
 for n in ['Main']+[f'p{i}' for i in range(2,9)]:
     s=open(f'project/{n}.dc.html').read();b=s[s.index('</helmet>')+9:s.index('</x-dc>')]

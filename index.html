@@ -1,5 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<script>
+// Код на брюшке ведёт на /?from=qr. Когда приложение выйдет, впиши сюда ссылки: телефон сразу откроет свой магазин. Пока пусто, человек остаётся на сайте.
+{const PLAY='',APPSTORE='';if(new URLSearchParams(location.search).get('from')==='qr'){const u=navigator.userAgent,to=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?APPSTORE:/Android/.test(u)?PLAY:'';if(to)location.replace(to)}}
+</script>
 <title>Okey-Dokey</title>
 <meta name="description" content="Робот-художник берёт обычный маркер и рисует на бумаге: имя, раскраску, выкройку или то, что ты провёл пальцем.">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Okey-Dokey">
