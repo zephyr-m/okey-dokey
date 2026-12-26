@@ -1,0 +1,20 @@
+partdown 3
+part "Диск колеса" {
+  material "PETG"
+  color "#3c4148"
+  made by print(walls: 4, infill: 40, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+  param shaft_play = 0.1 mm in 0..0.2 mm "Зазор на валу мотора"
+  // Диск из 3D-студии.
+  disc = import("rim_shape.stl")
+  // Ступица доходит почти до стенки шасси.
+  sketch boss_plan on yz(-9.5 mm) { boss = circle(d: 10 mm) }
+  boss = extrude(boss_plan, 3 mm)
+  // Отверстие под вал с двумя лысками.
+  sketch shaft_plan on yz(-2.2 mm) { shaft = circle(d: 5 mm + shaft_play) & rect(9 mm, 3 mm + shaft_play) }
+  shaft_hole = cut(shaft_plan, depth: 9 mm)
+  sketch collar_plan on yz(-7.9 mm) { collar = circle(d: 5.6 mm) }
+  collar_room = cut(collar_plan, depth: 3 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [6 mm, 0, 0], z: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Наклейка со знаком" {
+  material "Vinyl" (density: 1300 kg/m3)
+  color "#121317"
+  bought
+  designation "Виниловая наклейка со знаком, 12 x 16 мм"
+  // rough: знак черновой, настоящий ещё не готов, поэтому наклейка, а не гравировка.
+  mark = import("sign_shape.stl")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

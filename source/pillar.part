@@ -1,0 +1,14 @@
+partdown 3
+part "Столбик лотка" {
+  material "PETG"
+  color "#3c4148"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // Отдельный, иначе моторы не вставить изнутри. Держит лоток спереди.
+  sketch plan on xy(12 mm) { post = rect(8 mm, 8 mm, center: [11 mm, -6 mm], corner: 0.8 mm) }
+  post = extrude(plan, 35 mm)
+  sketch pilot_plan on xy(47 mm) { hole = circle(d: 2.6 mm, center: [11 mm, -6 mm]) }
+  pilot = cut(pilot_plan, depth: 35 mm)
+  frame print_bed = place(origin: [11 mm, -6 mm, 12 mm], z: [0, 0, 1])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

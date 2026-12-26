@@ -1,0 +1,15 @@
+partdown 3
+part "Выключатель" {
+  mass 3 g
+  color "#1b1d20"
+  bought
+  designation "Клавишный выключатель KCD11, 10 x 15 мм"
+  sketch bezel_view on xz(-61.4 mm) { bezel = rect(15 mm, 10.5 mm, center: [-9.2 mm, 40 mm]) }
+  bezel = extrude(bezel_view, 1.6 mm, down: true)
+  sketch body_view on xz(-61.5 mm) { body = rect(13.4 mm, 8.4 mm, center: [-9.2 mm, 40 mm]) }
+  body = extrude(body_view, 11.5 mm)
+  sketch lugs_view on xz(-50.5 mm) { lugs = repeat(rect(0.8 mm, 4 mm), at: [[-13 mm, 40 mm], [-5.4 mm, 40 mm]]) }
+  lugs = extrude(lugs_view, 6 mm)
+  color lugs "#cfd4d8"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

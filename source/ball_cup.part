@@ -1,0 +1,20 @@
+partdown 3
+part "Чашка шарика" {
+  material "PETG"
+  color "#3c4148"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param ball_play = 0.25 mm in 0.15..0.4 mm "Зазор вокруг шарика"
+  // Держит шарик снизу, привинчена к дну.
+  sketch plan on xy(6.8 mm) { flange = slot(from: [-10 mm, -35 mm], to: [10 mm, -35 mm], width: 8 mm) + circle(d: 13 mm, center: [0, -35 mm]) }
+  flange = extrude(plan, 2.2 mm)
+  sketch ring_plan on xy(2.4 mm) { ring = circle(d: 13 mm, center: [0, -35 mm]) }
+  ring = extrude(ring_plan, 5 mm)
+  screws = hole(flange.bottom, at: [[10 mm, 35 mm], [-10 mm, 35 mm]], d: 3.3 mm)
+  sketch ball_view on xz(35 mm) { half = path([0, 5 mm - 5 mm - ball_play], line([0, 5 mm + 5 mm + ball_play]), arc([0, 5 mm - 5 mm - ball_play], center: [0, 5 mm], way: cw)) }
+  socket = cut(ball_view, axis: y)
+  // Сверху открыта, чтобы вложить шарик.
+  sketch mouth_plan on xy(9 mm) { mouth = circle(d: 10 mm + 2 * ball_play, center: [0, -35 mm]) }
+  mouth = cut(mouth_plan, depth: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

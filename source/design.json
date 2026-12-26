@@ -1,0 +1,25 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T19:04:00Z"
+ },
+ "title": "Сборка Okey-Dokey",
+ "up": "z",
+ "units": "metric",
+ "couldInjure": true,
+ "risks": [
+  "child",
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Test arm",
+   "about": "Не сломается ли рука от удара"
+  },
+  {
+   "title": "Wire it",
+   "about": "Схема проводов по контактам"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Держатель 18650" {
+  mass 11 g
+  color "#1b1d20"
+  bought
+  designation "Держатель на 1 элемент 18650"
+  sketch tub_plan on xy(13.2 mm) { tub = rect(20.6 mm, 77 mm, center: [-6.5 mm, 10.8 mm]) }
+  tub = extrude(tub_plan, 14 mm)
+  sketch room_view on xz(24.7 mm) { room = circle(d: 18.8 mm, center: [-6.5 mm, 24.2 mm]) + rect(18.8 mm, 20 mm, center: [-6.5 mm, 34.2 mm]) }
+  room = cut(room_view, depth: 71 mm)
+  screws = hole(tub.bottom, at: [[-6.5 mm, 6.2 mm], [-6.5 mm, -27.8 mm]], d: 5.9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

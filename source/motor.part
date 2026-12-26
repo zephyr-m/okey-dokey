@@ -1,0 +1,24 @@
+partdown 3
+part "Шаговый мотор 28BYJ-48" {
+  mass 34 g
+  color "#c9ced3"
+  bought
+  designation "28BYJ-48, 5 В, в паре с драйвером ULN2003"
+  // Начало координат на оси вала, на передней плоскости корпуса.
+  sketch can_view on yz { can = circle(d: 28.1 mm, center: [-8 mm, 0]) }
+  can = extrude(can_view, 19 mm, down: true)
+  sketch ears_view on yz { ears = slot(from: [-8 mm, -17.5 mm], to: [-8 mm, 17.5 mm], width: 7 mm) }
+  ears = extrude(ears_view, 0.8 mm, down: true)
+  sketch cover_view on yz(-1.5 mm) { cover = rect(17.5 mm, 14.6 mm, center: [-16.75 mm, 0]) }
+  cover = extrude(cover_view, 16 mm, down: true)
+  sketch boss_view on yz { boss = circle(d: 9 mm) }
+  boss = extrude(boss_view, 1.5 mm)
+  sketch shaft_view on yz { shaft = circle(d: 5 mm) }
+  shaft = extrude(shaft_view, 4 mm)
+  sketch flats_view on yz(3 mm) { flats = circle(d: 5 mm) & rect(9 mm, 3 mm) }
+  flats = extrude(flats_view, 6.5 mm)
+  ear_holes = hole(ears.end, at: [[8 mm, 17.5 mm], [8 mm, -17.5 mm]], d: 4.2 mm)
+  color can "#c9ced3"
+  color cover "#2f6fd0"
+  frame shaft_axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

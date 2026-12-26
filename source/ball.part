@@ -1,0 +1,10 @@
+partdown 3
+part "Стальной шарик 10 мм" {
+  material "304 stainless"
+  color "#c9ced3"
+  bought
+  designation "Стальной шарик 10 мм"
+  sketch half_view on xz { half = path([0, -5 mm], arc([0, 5 mm], center: [0, 0], way: ccw)) }
+  ball = revolve(half_view, axis: y)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

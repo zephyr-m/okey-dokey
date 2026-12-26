@@ -1,0 +1,24 @@
+partdown 3
+part "Лоток электроники" {
+  material "PETG"
+  color "#3c4148"
+  made by print(walls: 3, infill: 25)
+  or made by laser, material "PETG"
+  // Полка над моторами: ESP32 и второй драйвер.
+  sketch plan on xy(47 mm) { plate = round(rect(77 mm, 29 mm, center: [0, 16 mm]) + rect(35 mm, 35 mm, center: [-10.5 mm, -14 mm]) + rect(12 mm, 14 mm, center: [11 mm, -4.5 mm]), 3 mm) }
+  plate = extrude(plan, 2 mm)
+  sketch studs_plan on xy(48 mm) {
+    esp = repeat(circle(d: 5 mm), at: [[24.6 mm, 27.6 mm], [-24.6 mm, 27.6 mm], [24.6 mm, 4.4 mm], [-24.6 mm, 4.4 mm]])
+  }
+  esp_studs = extrude(studs_plan, 4.5 mm)
+  sketch driver_studs_plan on xy(48 mm) { driver = repeat(circle(d: 5 mm), at: [[2.5 mm, -1 mm], [-24.5 mm, -1 mm], [2.5 mm, -28 mm], [-24.5 mm, -28 mm]]) }
+  driver_studs = extrude(driver_studs_plan, 3.5 mm)
+  screws = hole(plate.bottom, at: [[11 mm, 6 mm], [34.8 mm, -24.5 mm], [-34.8 mm, -24.5 mm]], d: 3.4 mm)
+  sketch pilot_plan on xy(52.5 mm) { holes = repeat(circle(d: 2 mm), at: [[24.6 mm, 27.6 mm], [-24.6 mm, 27.6 mm], [24.6 mm, 4.4 mm], [-24.6 mm, 4.4 mm], [2.5 mm, -1 mm], [-24.5 mm, -1 mm], [2.5 mm, -28 mm], [-24.5 mm, -28 mm]]) }
+  pilots = cut(pilot_plan)
+  // Проход для проводов.
+  sketch wires_plan on xy(49 mm) { hole = slot(from: [-8 mm, 16 mm], to: [8 mm, 16 mm], width: 9 mm) + slot(from: [-16 mm, -14.5 mm], to: [-6 mm, -14.5 mm], width: 9 mm) }
+  wire_openings = cut(wires_plan)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

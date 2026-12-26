@@ -1,0 +1,11 @@
+partdown 3
+part "Винт M3 × 5 впотай" {
+  material "1018 steel"
+  color "#b9bec4"
+  bought
+  designation "Саморез M3 x 5, потай"
+  // Начало координат на головке, стержень идёт вверх по Z.
+  sketch half_view on xz { half = polygon([[0, 0], [2.8 mm, 0], [1.5 mm, 1.6 mm], [1.5 mm, 4.6 mm], [0, 4.6 mm]]) }
+  screw = revolve(half_view, axis: y)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
