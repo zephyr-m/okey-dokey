@@ -2,6 +2,7 @@
 import * as T from './vendor/three.module.min.js';
 import ABC from './strokes.js';
 import DATA from './body-data.js';
+import {loop, arc, bez, DRAW} from './drawings.js';
 const {PI, sin, cos, abs, min, max, hypot, atan2, sign} = Math, $ = q => document.querySelector(q);
 const cv = $('#live3'), W = new T.Scene(), R = new T.WebGLRenderer({canvas: cv, antialias: true, powerPreference: 'high-performance'});
 R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
@@ -60,17 +61,11 @@ add(GEO.clip, M.collar, pen, -PEN[0], 0, -PEN[1]);
 const blob = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const q = c.getContext('2d'), r = q.createRadialGradient(128, 128, 20, 128, 128, 126); r.addColorStop(0, 'rgba(20,24,30,.62)'); r.addColorStop(.55, 'rgba(20,24,30,.36)'); r.addColorStop(1, 'rgba(20,24,30,0)'); q.fillStyle = r; q.fillRect(0, 0, 256, 256); const m = new T.Mesh(new T.PlaneGeometry(16.5, 16.5), new T.MeshBasicMaterial({map: new T.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2})); m.rotation.x = -PI / 2; W.add(m); return m; })();
 
 /* рисунки: линии по точкам в сантиметрах, лист 29,7 × 21 */
-const loop = (n, f) => Array.from({length: n + 1}, (_, i) => f(i / n)), arc = (x, y, a, b, t0 = 0, t1 = 2 * PI, n = 60) => loop(n, t => [x + a * cos(t0 + (t1 - t0) * t), y + b * sin(t0 + (t1 - t0) * t)]);
 const wide = w => [...w].reduce((a, c) => a + (c == ' ' ? .5 : (ABC[c]?.[0] ?? 0)), 0), dots = {Ё: 'Е', ё: 'е'};
 const text = say => { let rows = [say]; if (say.length > 8 && say.includes(' ')) { const m = say.length / 2, k = [...say].map((c, i) => c == ' ' ? i : -9).sort((a, b) => abs(a - m) - abs(b - m))[0]; rows = [say.slice(0, k), say.slice(k + 1)]; }
   rows = rows.map(w => [...w].map(c => dots[c] ? c : c).join('')); const H = min(6.4 / (rows.length > 1 ? 1.35 : 1), 25 / max(...rows.map(w => wide([...w].map(c => dots[c] || c).join('')))));
   const out = rows.flatMap((w, j) => { let x = -wide([...w].map(c => dots[c] || c).join('')) * H / 2; const y = (j - (rows.length - 1) / 2) * H * 1.75 + H * .42; return [...w].flatMap(c => { const g = ABC[dots[c] || c], at = x; x += c == ' ' ? .5 * H : (g?.[0] ?? 0) * H; const l = (g?.[1] ?? []).map(q => q.map(p => [at + p[0] * H, y + p[1] * H])), up = c == 'Ё' ? -1.22 : -.98; return dots[c] ? l.concat([.3, .52].map(k => [[at + k * H, y + up * H], [at + k * H + .05, y + up * H + .05]])) : l; }); });
   const end = max(...out.flat().map(p => p[0])), start = min(...out.flat().map(p => p[0])), low = max(...out.flat().map(p => p[1])) + 1.1; return low < 9 ? out.concat([loop(50, t => [start + (end - start) * t, low + sin(t * PI) * .7 - t * .4])]) : out; };
-const bez = (a, b, c, d, n = 30) => loop(n, t => [0, 1].map(i => (1 - t) ** 3 * a[i] + 3 * (1 - t) ** 2 * t * b[i] + 3 * (1 - t) * t * t * c[i] + t ** 3 * d[i]));
-const DRAW = {
-  bug: () => [[...arc(-1.4, 4.2, 8.6, 9.6, PI, 2 * PI, 90), [-10, 4.2]], arc(8.2, 2, 3.3, 3.1, -2.15, 1.75, 50), [[-1.4, -5.4], [-1.4, 4.2]], arc(-5.2, .6, 1.5, 1.6), arc(1.9, -.8, 1.9, 1.8), arc(-3.4, -2.9, .8, .7), arc(4, 2.3, .9, .9), arc(-7.2, 2.7, .8, .8), arc(9.4, 1.4, .45, .6), bez([9.4, -.9], [10, -3], [11, -3.6], [12.6, -4]), bez([8, -1.1], [8, -3.4], [8.8, -4.8], [10, -5.6]), ...[-6.6, -1.4, 3.8].map(x => [[x, 4.2], [x - .7, 6.2], [x - 1.7, 6.5]])],
-  shirt: () => { const k = .285, half = s => [...bez([0, 52.5], [5.5, 52.5], [9, 55.5], [9, 62]), ...bez([9, 62], [12, 61], [18, 59.5], [22, 57.5]), ...bez([22, 57.5], [19.5, 51], [20.5, 42], [26, 38.5]), ...bez([26, 38.5], [25, 28], [25, 10], [26, 0]), [0, 0]].map(([x, y]) => [s * x * k - 5, 8.8 - y * k]);
-    return [[...half(-1).reverse(), ...half(1)], [[-5, 6.8], [-5, 1.5]], [[-5.4, 2.1], [-5, 1.5], [-4.6, 2.1]], [...bez([5, 1.6], [6.6, -1], [8, -2.6], [9.4, -2.6]), ...bez([9.4, -2.6], [10.8, -2.6], [12.2, -1], [13.8, 1.6]), [13, 6.6], [5.8, 6.6], [5, 1.6]], [[9.4, 5.6], [9.4, .8]], [[9, 1.4], [9.4, .8], [9.8, 1.4]]]; }};
 const L = {x: PEN[0], z: PEN[1] - AXLE}, me = {x: -9, z: 7, yaw: -.4, up: 1, job: [], at: 0, pt: 0, roll: [0, 0]};
 const go = (lines, bye = 1) => { me.job = lines.filter(l => l.length > 1).map(l => l.map(p => [max(-14.2, min(14.2, p[0])), max(-9.9, min(9.9, p[1]))])); me.at = me.pt = 0; if (bye) { const l = [[2, -23], [2, -23]]; l.far = 1; me.job.push(l); } me.face = bye; };
 const rolled = (v, w, dt) => { me.roll[0] += (v - w * WHEEL.x) / WHEEL.r * dt; me.roll[1] += (v + w * WHEEL.x) / WHEEL.r * dt; };
@@ -91,8 +86,8 @@ cv.addEventListener('pointermove', e => { if (!trace) return; const p = spot(e),
 const done = () => { const l = trace; trace = null; if (l?.length > 1) { if (me.at >= me.job.length) go([l], 0); else me.job.push(l); } }; cv.addEventListener('pointerup', done); cv.addEventListener('pointercancel', done);
 /* режимы */
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, field = $('#name'), rush = () => { if (calm) for (let i = 0; i < 60000 && me.at < me.job.length; i++) step(.016); };
-const mode = k => { free = k == 'free'; cv.style.touchAction = free ? 'none' : 'pan-y'; document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m == k)); sheet(); if (free) { me.job = []; me.at = 0; $('#tell').textContent = 'Веди пальцем по листу, он повторит линию.'; return; }
-  $('#tell').textContent = {name: 'Пишет настоящими движениями: так же поедет и робот на столе.', bug: 'Раскраска: остаётся взять карандаши.', shirt: 'Футболка в масштабе листа. На рулоне бумаги то же самое, только в натуральную величину.'}[k]; go(k == 'name' ? text((field.value.trim() || 'Привет!').slice(0, 22)) : DRAW[k]()); rush(); };
+const mode = k => { free = k == 'free'; cv.style.touchAction = free ? 'none' : 'pan-y'; document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m == k)); sheet(); if (free) { me.job = []; me.at = 0; $('#tell').textContent = 'Веди пальцем по листу. Я повторю.'; return; }
+  $('#tell').textContent = {name: 'Пишу. По твоему столу поеду точно так же.', bug: 'Контур мой, карандаши твои.', shirt: 'Футболка и рукав. Дай рулон бумаги, и сделаю в полный размер.', dino: 'Динозавр. Не бойся, он травоядный.', rocket: 'Ракета. Пять, четыре, три…', cat: 'Кот. Стою смирно, чтобы не спугнуть.', fish: 'Рыба. Держи её поближе к воде.', house: 'Дом. Дым из трубы рисую последним? Нет, не утерпел.'}[k]; go(k == 'name' ? text((field.value.trim() || 'Привет!').slice(0, 22)) : DRAW[k]()); rush(); };
 document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => mode(b.dataset.m)); $('#write').onsubmit = e => { e.preventDefault(); field.blur(); mode('name'); };
 const size = () => { const w = cv.clientWidth, h = cv.clientHeight, tall = w / h < 1.25; R.setPixelRatio(min(2, devicePixelRatio)); R.setSize(w, h, false); cam.aspect = w / h; const d = max(81, 34 / Math.tan(12 * PI / 180) / cam.aspect / 2 * 1.06); const z = tall ? -4 : -5; cam.position.set(0, d * .8, z + d * .6); cam.lookAt(0, 0, z); cam.updateProjectionMatrix(); };
 addEventListener('resize', size); let seen = 1, old = 0; const watch = new IntersectionObserver(e => { seen = e[0].isIntersecting; }); watch.observe(cv);
