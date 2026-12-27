@@ -1,0 +1,10 @@
+partdown 3
+part "Планка шва" {
+  material "PETG"
+  color "#3c4148"
+  made by print(walls: 3, infill: 100, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+  // Четыре вилки защёлкиваются в петли на крыльях, клей не нужен.
+  body = import("seam_strip_shape.stl")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

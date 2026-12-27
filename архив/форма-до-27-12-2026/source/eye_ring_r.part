@@ -1,0 +1,11 @@
+partdown 3
+part "Правое кольцо глаза" {
+  material "PETG"
+  color "#f4f4f0"
+  made by print(walls: 4, infill: 100, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+  // Белое внутри, обнимает глаз по контуру, прижимает его бортик к лицу и держится двумя крючками лица. Светодиод стоит сзади, до глаза около 4 мм.
+  body = import("eye_ring_r_shape.stl")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [15.342 mm, -43.385 mm, 32.098 mm], z: [0.28446, -0.9078, 0.30819])
+}

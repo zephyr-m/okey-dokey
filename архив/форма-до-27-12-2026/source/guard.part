@@ -1,0 +1,17 @@
+partdown 3
+part "Плата защиты и питания" {
+  mass 2 g
+  color "#7a2f6b"
+  bought
+  designation "Маленькая плата 14 x 10 мм: предохранитель 3 А и два P-MOSFET AO3401A"
+  // rough: собирается на макетке или заказывается. Предохранитель и схему должен подтвердить инженер.
+  sketch plan on xy { board = rect(14 mm, 10 mm) }
+  board = extrude(plan, 1.2 mm)
+  sketch parts_plan on xy(1.2 mm) {
+    fuse = rect(6 mm, 2.7 mm, center: [-1 mm, 2.2 mm])
+    fets = repeat(rect(2.9 mm, 2.4 mm), at: [[-2.6 mm, -2 mm], [1.4 mm, -2 mm]])
+  }
+  chips = extrude(parts_plan, 1.2 mm)
+  color chips "#1b1d20"
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

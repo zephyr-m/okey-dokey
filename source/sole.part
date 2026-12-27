@@ -1,0 +1,11 @@
+partdown 3
+part "Подошва" {
+  material "PETG"
+  color "#2f3338"
+  made by print(walls: 4, infill: 60, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  // Закрывает дно целиком. Шляпки винтов тонут в ней, наружу торчит только гладкая пятка нутра.
+  body = import("sole_shape.stl")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0 mm, 10 mm, 9 mm], z: [0, 0, -1])
+}

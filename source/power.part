@@ -5,12 +5,13 @@ part "Плата зарядки USB-C, 5 В" {
   bought
   designation "IP5306, 5 В 2 А, USB-C, с площадками B+ и B-, для одного 18650"
   // rough: размер типовой, 25 x 18 мм; у купленной платы проверить.
-  sketch plan on xy(35.75 mm) { board = rect(17.4 mm, 25 mm, center: [0, 47.4 mm]) }
+  // Лежит деталями вниз: так порт встаёт в окно хвоста, а край платы не упирается в крыло.
+  sketch plan on xy(22.7 mm) { board = rect(17.4 mm, 24.9 mm, center: [0, 61.75 mm]) }
   board = extrude(plan, 1.6 mm)
-  sketch port_plan on xy(37.35 mm) { port = rect(9 mm, 7.4 mm, center: [0, 57.7 mm]) }
-  port = extrude(port_plan, 3.2 mm)
-  sketch coil_plan on xy(37.35 mm) { coil = rect(7 mm, 7 mm, center: [0, 48.5 mm]) }
-  coil = extrude(coil_plan, 3 mm)
+  sketch port_view on xz(-75.8 mm) { port = rect(9 mm, 3.2 mm, center: [0, 21.1 mm], corner: 1.5 mm) }
+  port = extrude(port_view, 7.4 mm)
+  sketch coil_plan on xy(22.7 mm) { coil = rect(7 mm, 7 mm, center: [0, 55.5 mm]) }
+  coil = extrude(coil_plan, 3 mm, down: true)
   color port "#cfd4d8"
   color coil "#1b1d20"
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

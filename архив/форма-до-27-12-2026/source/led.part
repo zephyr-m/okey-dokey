@@ -1,0 +1,14 @@
+partdown 3
+part "Светодиод 5 мм" {
+  mass 0.3 g
+  color "#e8fbff"
+  bought
+  designation "Белый яркий, 5 мм, с резистором 220 Ом"
+  // Начало координат на пояске, линза смотрит вверх по Z.
+  sketch half_view on xz { half = path([0, -1 mm], line([2.9 mm, -1 mm]), line([2.9 mm, 0]), line([2.5 mm, 0]), line([2.5 mm, 6.1 mm]), arc([0, 8.6 mm], center: [0, 6.1 mm], way: ccw)) }
+  lens = revolve(half_view, axis: y)
+  sketch legs_plan on xy(-1 mm) { legs = repeat(circle(d: 0.6 mm), at: [[1.27 mm, 0], [-1.27 mm, 0]]) }
+  legs = extrude(legs_plan, 1.2 mm, down: true)
+  color legs "#c9ced3"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

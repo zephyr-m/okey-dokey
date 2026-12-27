@@ -1717,7 +1717,7 @@
      "up": "awake * max(after, err > 3 mm, wantup)",
      "vf": "ux * cos(psi) + uy * sin(psi)",
      "vl": "uy * cos(psi) - ux * sin(psi)",
-     "om": "vl / 57 mm",
+     "om": "vl / 71.4 mm",
      "v": "vf - om * 37.8 mm",
      "wa": "clamp((v - om * 51.2 mm) / 24 mm * 1 rad, -95 deg/s, 95 deg/s)",
      "wb": "clamp((v + om * 51.2 mm) / 24 mm * 1 rad, -95 deg/s, 95 deg/s)"
@@ -2209,7 +2209,7 @@
      "up": "awake * max(after, err > 3 mm, wantup)",
      "vf": "ux * cos(psi) + uy * sin(psi)",
      "vl": "uy * cos(psi) - ux * sin(psi)",
-     "om": "vl / 57 mm",
+     "om": "vl / 71.4 mm",
      "v": "vf - om * 37.8 mm",
      "wa": "clamp((v - om * 51.2 mm) / 24 mm * 1 rad, -95 deg/s, 95 deg/s)",
      "wb": "clamp((v + om * 51.2 mm) / 24 mm * 1 rad, -95 deg/s, 95 deg/s)"

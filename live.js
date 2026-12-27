@@ -16,7 +16,7 @@ const sun = new T.DirectionalLight('#fffaf2', 1.7); sun.castShadow = true; sun.s
 const rimL = new T.DirectionalLight('#dfeaff', .9); W.add(rimL, rimL.target);
 const mat = (c, r, m, o = {}) => new T.MeshPhysicalMaterial({color: c, roughness: r, metalness: m, ...o}), V = {vertexColors: true};
 const CY = '#22cdea', glowM = (i = 1.5) => mat('#0c3a44', .4, 0, {emissive: CY, emissiveIntensity: i});
-const M = {shell: mat('#efeeea', .27, 0, {...V, clearcoat: .35, clearcoatRoughness: .28}), spot: mat('#16181b', .2, 0, {...V, clearcoat: .8, clearcoatRoughness: .06}), visor: mat('#090a0c', .16, 0, {...V, clearcoat: 1, clearcoatRoughness: .06}), skirt: mat('#1b1d20', .6, .1, V), tyre: mat('#1d1f22', .82, 0, V), rim: mat('#3c4148', .36, .45, V), collar: mat('#111316', .2, 0, {...V, clearcoat: 1, clearcoatRoughness: .08}),
+const M = {shell: mat('#efeeea', .27, 0, {...V, clearcoat: .35, clearcoatRoughness: .28}), spot: mat('#16181b', .46, 0, {...V, clearcoat: .12, clearcoatRoughness: .5}), visor: mat('#090a0c', .16, 0, {...V, clearcoat: 1, clearcoatRoughness: .06}), skirt: mat('#1b1d20', .6, .1, V), tyre: mat('#1d1f22', .82, 0, V), rim: mat('#3c4148', .36, .45, V), collar: mat('#111316', .2, 0, {...V, clearcoat: 1, clearcoatRoughness: .08}),
   eyes: glowM(1.25), ring: glowM(.7), hub: mat('#aab3bc', .25, .9), pen: mat('#eeeeec', .32, 0, {clearcoat: .4}), black: mat('#17191c', .4, .1), ink: mat('#17304a', .7, 0),
   board: mat('#1c7a5a', .55, .1), pcb: mat('#22577a', .5, .1), chip: mat('#1b1d20', .5, .1), motor: mat('#c9ced3', .3, .85), batt: mat('#3b82d0', .5, .1), cell: mat('#2f63c4', .35, .1), servo: mat('#2f7fe0', .4, .1), tin: mat('#cfd4d8', .3, .9)};
 const add = (g, m, p, x = 0, y = 0, z = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
@@ -34,14 +34,13 @@ const px = p => [(p[0] + PW / 2) * K, (p[1] + PH / 2) * K];
 const line = (a, b, c = '#17304a', w = .2) => { g.strokeStyle = c; g.lineWidth = w * K; g.lineCap = 'round'; g.beginPath(); g.moveTo(...px(a)); g.lineTo(...px(b)); g.stroke(); tex.needsUpdate = true; };
 /* сборка */
 const bot = new T.Group(); W.add(bot);
-const PEN = [-3.78, 4.6], AXLE = -1.1, WHEEL = {r: 2.4, x: 5.12, y: 2.4};
+const PEN = [-3.78, 4.6], AXLE = -2.54, WHEEL = {r: 2.4, x: 5.12, y: 2.4};
 const parts = [], part = (out, turn = [0, 0, 0], home = [0, 0, 0]) => { const o = new T.Group(); Object.assign(o, {home, out, turn}); o.position.set(...home); bot.add(o); parts.push(o); return o; };
 const wheels = [], lids = [];
 const low = part([0, -.4, 0]); add(GEO.skirt, M.skirt, low);
 for (const s of [1, -1]) { const lid = part([s * 4.6, 7.8, -3], [0, 0, s * -.5]), f = s > 0 ? q => q : flip; add(f(s > 0 ? GEO.shell : GEO.shellL), M.shell, lid); add(f(s > 0 ? GEO.spots : GEO.spotsL), M.spot, lid); lids.push(lid); }
 const mask = part([1.8, 0, 6]); add(GEO.visor, M.visor, mask); add(GEO.eyes, M.eyes, mask);
 for (const s of [1, -1]) { const w = part([s * 4.5, 0, 0], [0, 0, 0], [s * WHEEL.x, WHEEL.y, AXLE]), f = s > 0 ? q => q : flip; add(f(GEO.tyre), M.tyre, w); add(f(GEO.rim), M.rim, w); add(f(GEO.ring), M.ring, w); wheels.push(w); }
-{ const c = add(new T.SphereGeometry(.62, 32, 24), M.hub, low, 0, .62, 3.5); c.castShadow = true; add(new T.TorusGeometry(.62, .17, 14, 40), M.skirt, low, 0, .86, 3.5).rotation.x = PI / 2; }
 const box = (n, x, y, z, a, b, c, m) => add(new T.BoxGeometry(a, b, c), m, n, x, y, z);
 const inn = part([0, 1.6, 0]); // начинка в настоящих размерах, проверка — shapes/parts.json
 for (const s of [-1, 1]) { add(new T.CylinderGeometry(1.4, 1.4, 1.9, 48), M.motor, inn, s * 2.95, 3, AXLE).rotation.z = PI / 2; add(new T.CylinderGeometry(.25, .25, 1, 20), M.tin, inn, s * 4.35, 2.4, AXLE).rotation.z = PI / 2; box(inn, s * 2.8, 4.35, AXLE, 1.5, .3, 1.5, M.batt); }
@@ -52,14 +51,9 @@ const lathe = (pts, m, p) => add(new T.LatheGeometry(pts.map(a => new T.Vector2(
 const pen = part([0, 6, 0], [0, 0, 0], [PEN[0], 0, PEN[1]]); // обычный маркер без колпачка, 11 см
 lathe([[0, 0], [.1, .02], [.15, .12], [.17, .6]], M.ink, pen); lathe([[.17, .5], [.3, .62], [.36, 1.3], [.42, 1.42], [.46, 1.9]], M.black, pen); lathe([[.46, 1.85], [.53, 1.95], [.55, 2.1], [.55, 9.9], [.53, 10.02]], M.pen, pen); lathe([[.5, 10], [.54, 10.04], [.55, 10.12], [.55, 11.1], [.5, 11.28], [.38, 11.34], [0, 11.34]], M.black, pen); lathe([[.551, 9.45], [.558, 9.46], [.558, 9.6], [.551, 9.61]], M.ring, pen);
 add(GEO.clip, M.collar, pen, -PEN[0], 0, -PEN[1]);
-/* имя на боку: надпись ложится на поверхность надкрылья */
-{ const c = document.createElement('canvas'); c.width = 512; c.height = 96; const q = c.getContext('2d'), t = new T.CanvasTexture(c), H = 32, write = () => { q.clearRect(0, 0, 512, 96); q.font = '600 74px "Exo 2",system-ui,sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = '#fff'; q.fillText('okey-dokey', 256, 46); t.needsUpdate = true; }; t.anisotropy = 8; write(); document.fonts?.load('600 74px "Exo 2"').then(write); M.name = new T.MeshBasicMaterial({map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, color: '#5b636b'});
-  const ray = new T.Raycaster(), probe = new T.Mesh(GEO.shell, M.shell), lay = (z0, z1, y0, y1, m, H = 32, V = 8) => { const P = [], U = [], I = []; for (let j = 0; j <= V; j++) for (let i = 0; i <= H; i++) { const z = z0 + (z1 - z0) * i / H, y = y0 + (y1 - y0) * j / V; ray.set(new T.Vector3(9, y, z), new T.Vector3(-1, 0, 0)); const o = ray.intersectObject(probe)[0]?.point ?? new T.Vector3(3, y, z); P.push(o.x + .012, o.y + .004, o.z); U.push(i / H, j / V); }
-    for (let j = 0; j < V; j++) for (let i = 0; i < H; i++) { const a = j * (H + 1) + i, b = a + H + 1; I.push(a, a + 1, b, a + 1, b + 1, b); } const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.setIndex(I); lids[0].add(new T.Mesh(G, m)); };
-  lay(-3.85, -5.9, 3.05, 3.43, M.name, 32, 3); const sign_ = new T.TextureLoader().load('./logo.png'); sign_.anisotropy = 8; M.sign = M.name.clone(); M.sign.map = sign_; lay(3.72, 2.58, 3.05, 5.05, M.sign); }
 /* родинка: кнопка на крыле. Рисует, значит дышит; ждёт, значит горит ровно */
 M.mole = mat('#4a4438', .5, 0, {emissive: '#ffedcb', emissiveIntensity: .95});
-{ const o = new T.Group(); o.position.set(3.859, 5.737, 3.395); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(.5777, .6363, .5113).normalize()); lids[0].add(o);
+{ const o = new T.Group(); o.position.set(4.08, 5.33, 3.775); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(.623, .547, .559).normalize()); lids[0].add(o);
   lathe([[.43, .02], [.45, .07], [.5, .08], [.545, .05], [.55, -.08]], M.collar, o); lathe([[.44, -.02], [.43, .06], [.36, .1], [.2, .125], [0, .13]], M.mole, o); }
 /* мягкая тень соприкосновения и отсвет глаз */
 const blob = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const q = c.getContext('2d'), r = q.createRadialGradient(128, 128, 20, 128, 128, 126); r.addColorStop(0, 'rgba(20,24,30,.62)'); r.addColorStop(.55, 'rgba(20,24,30,.36)'); r.addColorStop(1, 'rgba(20,24,30,0)'); q.fillStyle = r; q.fillRect(0, 0, 256, 256); const m = new T.Mesh(new T.PlaneGeometry(16.5, 16.5), new T.MeshBasicMaterial({map: new T.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2})); m.rotation.x = -PI / 2; W.add(m); return m; })();
@@ -96,4 +90,4 @@ document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => mode(b.data
 const size = () => { const w = cv.clientWidth, h = cv.clientHeight, tall = w / h < 1.25; R.setPixelRatio(min(2, devicePixelRatio)); R.setSize(w, h, false); cam.aspect = w / h; const d = max(81, 34 / Math.tan(12 * PI / 180) / cam.aspect / 2 * 1.06); const z = tall ? -4 : -5; cam.position.set(0, d * .8, z + d * .6); cam.lookAt(0, 0, z); cam.updateProjectionMatrix(); };
 addEventListener('resize', size); let seen = 1, old = 0; const watch = new IntersectionObserver(e => { seen = e[0].isIntersecting; }); watch.observe(cv);
 function draw(t) { const dt = max(0, min(.05, (t - old) / 1000)); old = t; if (!seen) return; if ((blink -= dt) < 0) blink = 2.5 + Math.random() * 3.5; for (let i = 0; i < 6; i++) step(dt / 6); pose(); R.render(W, cam); }
-M.shell.color.set('#f0ab12'); M.name.color.set('#3a2f14'); M.sign.color.set('#3a2f14'); size(); mode('name'); cv.classList.add('on'); window.__a = {me, step, draw, mode}; if (!window.__stop) R.setAnimationLoop(draw); else draw(16);
+M.shell.color.set('#f0ab12'); size(); mode('name'); cv.classList.add('on'); window.__a = {me, step, draw, mode}; if (!window.__stop) R.setAnimationLoop(draw); else draw(16);

@@ -1,0 +1,13 @@
+partdown 3
+part "Контакт минус с пружиной" {
+  mass 1 g
+  color "#c9ced3"
+  bought
+  designation "Контактная пластина с конической пружиной под 18650, 10 x 14 мм, свободная высота 5 мм"
+  // rough: показана сжатой.
+  sketch plate_view on xz { plate = rect(10 mm, 13.8 mm) + rect(3 mm, 3 mm, center: [0, 8.3 mm]) }
+  plate = extrude(plate_view, 0.5 mm)
+  sketch bump_view on xz(0.5 mm) { bump = circle(d: 6 mm, center: [0, 1.4 mm]) }
+  bump = extrude(bump_view, 1.6 mm)
+  frame back = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

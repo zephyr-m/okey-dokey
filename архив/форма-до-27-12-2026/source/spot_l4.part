@@ -1,0 +1,11 @@
+partdown 3
+part "Пятно слева 4" {
+  material "PLA"
+  color "#121317"
+  made by print(walls: 3, infill: 100, supports: true)
+  or made by print(process: "SLA"), material "Resin" (density: 1180 kg/m3)
+  // Вставляется изнутри крыла: бортик шире отверстия. Снаружи пятно прежнее.
+  inlay = import("spot_l4_shape.stl")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [-24.84 mm, 44.51 mm, 64.88 mm], z: [0.37281, -0.56279, -0.73775])
+}

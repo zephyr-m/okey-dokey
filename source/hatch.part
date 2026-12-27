@@ -1,11 +1,11 @@
 partdown 3
 part "Лючок аккумулятора" {
   material "PETG"
-  color "#8a929b"
+  color "#2f3338"
   made by print(walls: 4, infill: 60, supports: true)
   or made by print(process: "SLS"), material "PA12"
-  // Два язычка слева и один винт справа.
+  // Два язычка спереди заходят за край дна, сзади один винт. Рёбрышки под палец.
   body = import("hatch_shape.stl")
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(origin: [0 mm, 10 mm, 9 mm], z: [0, 0, 1])
+  frame print_bed = place(origin: [0 mm, 14.4 mm, 7.2 mm], z: [0, 0, 1])
 }

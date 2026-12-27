@@ -1,0 +1,2287 @@
+{
+ "title": "Try it",
+ "about": "Робот рисует маркером на листе. Линия показана по расчётному пути",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "place": "desk",
+ "scaleProp": false,
+ "materials": {
+  "Vinyl": {
+   "like": "rubber"
+  }
+ },
+ "joints": {
+  "right_wheel": {
+   "sound": "motor",
+   "friction": "0.002 N·m"
+  },
+  "left_wheel": {
+   "sound": "motor",
+   "friction": "0.002 N·m"
+  },
+  "crank": {
+   "sound": "motor"
+  }
+ },
+ "electronics": {
+  "sensors": {
+   "m": {
+    "track": "marker",
+    "from": [
+     0,
+     0,
+     0
+    ]
+   },
+   "h": {
+    "tilt": "core"
+   },
+   "key": {
+    "touch": "button_cap"
+   },
+   "cr": {
+    "joint": "crank"
+   }
+  }
+ },
+ "props": {
+  "sheet": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fixed": true,
+   "ghost": true,
+   "shapes": [
+    {
+     "box": [
+      "420 mm",
+      "297 mm",
+      "0.3 mm"
+     ],
+     "color": "#fdfdfb",
+     "material": "paper",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "title": "Цветок",
+   "duration": "30 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "marker.xsize <= 12 mm"
+   ],
+   "design": {
+    "flexible": [
+     "motor"
+    ],
+    "at": [
+     "44.79 mm",
+     "56.15 mm",
+     0
+    ],
+    "turn": [
+     0,
+     0,
+     "20 deg"
+    ]
+   },
+   "props": {
+    "ink0": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "25.00 mm",
+         "0.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "24.56 mm",
+         "2.90 mm",
+         "-0.25 mm"
+        ],
+        [
+         "23.26 mm",
+         "5.69 mm",
+         "-0.25 mm"
+        ],
+        [
+         "21.17 mm",
+         "8.29 mm",
+         "-0.25 mm"
+        ],
+        [
+         "18.40 mm",
+         "10.60 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink1": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "18.40 mm",
+         "10.60 mm",
+         "-0.25 mm"
+        ],
+        [
+         "15.09 mm",
+         "12.57 mm",
+         "-0.25 mm"
+        ],
+        [
+         "11.42 mm",
+         "14.19 mm",
+         "-0.25 mm"
+        ],
+        [
+         "7.55 mm",
+         "15.45 mm",
+         "-0.25 mm"
+        ],
+        [
+         "3.69 mm",
+         "16.40 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink2": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "3.69 mm",
+         "16.40 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-0.01 mm",
+         "17.09 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-3.38 mm",
+         "17.64 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-6.30 mm",
+         "18.14 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-8.68 mm",
+         "18.71 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink3": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-8.68 mm",
+         "18.71 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-10.48 mm",
+         "19.49 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-11.68 mm",
+         "20.57 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-12.34 mm",
+         "22.06 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-12.52 mm",
+         "24.01 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink4": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-12.52 mm",
+         "24.01 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-12.34 mm",
+         "26.45 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-11.91 mm",
+         "29.38 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-11.39 mm",
+         "32.75 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-10.91 mm",
+         "36.48 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink5": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-10.91 mm",
+         "36.48 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-10.61 mm",
+         "40.45 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-10.62 mm",
+         "44.51 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-11.02 mm",
+         "48.51 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-11.87 mm",
+         "52.27 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink6": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-11.87 mm",
+         "52.27 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-13.22 mm",
+         "55.61 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-15.04 mm",
+         "58.40 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-17.29 mm",
+         "60.50 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-19.91 mm",
+         "61.82 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink7": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-19.91 mm",
+         "61.82 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-22.81 mm",
+         "62.30 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-25.87 mm",
+         "61.92 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-28.98 mm",
+         "60.74 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-32.03 mm",
+         "58.82 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink8": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-32.03 mm",
+         "58.82 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-34.93 mm",
+         "56.28 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-37.61 mm",
+         "53.28 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-40.00 mm",
+         "50.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-42.09 mm",
+         "46.62 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink9": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-42.09 mm",
+         "46.62 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-43.90 mm",
+         "43.32 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-45.46 mm",
+         "40.28 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-46.83 mm",
+         "37.66 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-48.12 mm",
+         "35.57 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink10": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-48.12 mm",
+         "35.57 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-49.41 mm",
+         "34.10 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-50.82 mm",
+         "33.29 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-52.43 mm",
+         "33.12 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-54.34 mm",
+         "33.55 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink11": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-54.34 mm",
+         "33.55 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-56.61 mm",
+         "34.48 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-59.26 mm",
+         "35.79 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-62.31 mm",
+         "37.34 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-65.71 mm",
+         "38.94 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink12": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-65.71 mm",
+         "38.94 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-69.39 mm",
+         "40.45 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-73.26 mm",
+         "41.70 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-77.18 mm",
+         "42.55 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-81.02 mm",
+         "42.90 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink13": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-81.02 mm",
+         "42.90 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-84.62 mm",
+         "42.66 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-87.83 mm",
+         "41.79 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-90.53 mm",
+         "40.29 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-92.59 mm",
+         "38.21 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink14": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-92.59 mm",
+         "38.21 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-93.93 mm",
+         "35.60 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-94.52 mm",
+         "32.58 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-94.36 mm",
+         "29.25 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-93.47 mm",
+         "25.75 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink15": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-93.47 mm",
+         "25.75 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-91.96 mm",
+         "22.21 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-89.94 mm",
+         "18.74 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-87.55 mm",
+         "15.45 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-84.98 mm",
+         "12.41 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink16": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-84.98 mm",
+         "12.41 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-82.40 mm",
+         "9.68 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-79.99 mm",
+         "7.26 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-77.93 mm",
+         "5.14 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-76.34 mm",
+         "3.27 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink17": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-76.34 mm",
+         "3.27 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-75.34 mm",
+         "1.59 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-75.00 mm",
+         "0.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-75.34 mm",
+         "-1.59 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-76.34 mm",
+         "-3.27 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink18": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-76.34 mm",
+         "-3.27 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-77.93 mm",
+         "-5.14 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-79.99 mm",
+         "-7.26 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-82.40 mm",
+         "-9.68 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-84.98 mm",
+         "-12.41 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink19": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-84.98 mm",
+         "-12.41 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-87.55 mm",
+         "-15.45 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-89.94 mm",
+         "-18.74 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-91.96 mm",
+         "-22.21 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-93.47 mm",
+         "-25.75 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink20": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-93.47 mm",
+         "-25.75 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-94.36 mm",
+         "-29.25 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-94.52 mm",
+         "-32.58 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-93.93 mm",
+         "-35.60 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-92.59 mm",
+         "-38.21 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink21": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-92.59 mm",
+         "-38.21 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-90.53 mm",
+         "-40.29 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-87.83 mm",
+         "-41.79 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-84.62 mm",
+         "-42.66 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-81.02 mm",
+         "-42.90 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink22": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-81.02 mm",
+         "-42.90 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-77.18 mm",
+         "-42.55 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-73.26 mm",
+         "-41.70 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-69.39 mm",
+         "-40.45 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-65.71 mm",
+         "-38.94 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink23": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-65.71 mm",
+         "-38.94 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-62.31 mm",
+         "-37.34 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-59.26 mm",
+         "-35.79 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-56.61 mm",
+         "-34.48 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-54.34 mm",
+         "-33.55 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink24": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-54.34 mm",
+         "-33.55 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-52.43 mm",
+         "-33.12 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-50.82 mm",
+         "-33.29 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-49.41 mm",
+         "-34.10 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-48.12 mm",
+         "-35.57 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink25": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-48.12 mm",
+         "-35.57 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-46.83 mm",
+         "-37.66 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-45.46 mm",
+         "-40.28 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-43.90 mm",
+         "-43.32 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-42.09 mm",
+         "-46.62 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink26": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-42.09 mm",
+         "-46.62 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-40.00 mm",
+         "-50.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-37.61 mm",
+         "-53.28 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-34.93 mm",
+         "-56.28 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-32.03 mm",
+         "-58.82 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink27": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-32.03 mm",
+         "-58.82 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-28.98 mm",
+         "-60.74 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-25.87 mm",
+         "-61.92 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-22.81 mm",
+         "-62.30 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-19.91 mm",
+         "-61.82 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink28": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-19.91 mm",
+         "-61.82 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-17.29 mm",
+         "-60.50 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-15.04 mm",
+         "-58.40 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-13.22 mm",
+         "-55.61 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-11.87 mm",
+         "-52.27 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink29": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-11.87 mm",
+         "-52.27 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-11.02 mm",
+         "-48.51 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-10.62 mm",
+         "-44.51 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-10.61 mm",
+         "-40.45 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-10.91 mm",
+         "-36.48 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink30": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-10.91 mm",
+         "-36.48 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-11.39 mm",
+         "-32.75 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-11.91 mm",
+         "-29.38 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-12.34 mm",
+         "-26.45 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-12.52 mm",
+         "-24.01 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink31": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-12.52 mm",
+         "-24.01 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-12.34 mm",
+         "-22.06 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-11.68 mm",
+         "-20.57 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-10.48 mm",
+         "-19.49 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-8.68 mm",
+         "-18.71 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink32": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-8.68 mm",
+         "-18.71 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-6.30 mm",
+         "-18.14 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-3.38 mm",
+         "-17.64 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-0.01 mm",
+         "-17.09 mm",
+         "-0.25 mm"
+        ],
+        [
+         "3.69 mm",
+         "-16.40 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink33": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "3.69 mm",
+         "-16.40 mm",
+         "-0.25 mm"
+        ],
+        [
+         "7.55 mm",
+         "-15.45 mm",
+         "-0.25 mm"
+        ],
+        [
+         "11.42 mm",
+         "-14.19 mm",
+         "-0.25 mm"
+        ],
+        [
+         "15.09 mm",
+         "-12.57 mm",
+         "-0.25 mm"
+        ],
+        [
+         "18.40 mm",
+         "-10.60 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "ink34": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "18.40 mm",
+         "-10.60 mm",
+         "-0.25 mm"
+        ],
+        [
+         "21.17 mm",
+         "-8.29 mm",
+         "-0.25 mm"
+        ],
+        [
+         "23.26 mm",
+         "-5.69 mm",
+         "-0.25 mm"
+        ],
+        [
+         "24.56 mm",
+         "-2.90 mm",
+         "-0.25 mm"
+        ],
+        [
+         "25.00 mm",
+         "-0.00 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    }
+   },
+   "camera": {
+    "from": [
+     "-28 deg",
+     "30 deg"
+    ],
+    "at": [
+     "10 mm",
+     0,
+     "15 mm"
+    ],
+    "span": "390 mm"
+   },
+   "electronics": {
+    "loop": {
+     "on": "if(rose(key > 0.05 N), 1, if(s >= 1, 0, on))",
+     "s": "if(rose(key > 0.05 N), 0, min(1, s + moving * ds))",
+     "awake": "max(on, awake)",
+     "after": "awake * not(on)",
+     "wantup": "0",
+     "a": "360 deg * s",
+     "r": "50 mm * (1 + 0.3 * cos(5 * a))",
+     "dr": "-50 mm * 1.5 * sin(5 * a)",
+     "tx": "-40 mm + r * cos(a) + 105 mm * after",
+     "ty": "0 mm + r * sin(a)",
+     "gx": "dr * cos(a) - r * sin(a)",
+     "gy": "dr * sin(a) + r * cos(a) + 105 mm * after",
+     "g": "sqrt(gx^2 + gy^2)",
+     "down": "cr < 1 deg",
+     "wait": "if(on, wait + dt, 0 s)",
+     "moving": "on * (wait > 0.8 s) * down * (err < 3 mm)",
+     "vx": "19 mm/s * gx / g",
+     "vy": "19 mm/s * gy / g",
+     "ds": "19 mm/s * dt / g / 2 / pi",
+     "px": "m.x",
+     "py": "m.y",
+     "psi": "h.heading - 90 deg",
+     "ex": "tx - px",
+     "ey": "ty - py",
+     "err": "sqrt(ex^2 + ey^2)",
+     "go": "awake * if(after, cr > 14 deg, if(err > 3 mm, cr > 14 deg, 1))",
+     "k": "min(1, 30 mm/s / max(err / 0.2 s, 1 mm/s))",
+     "ux": "moving * vx + ex / 0.2 s * k * go",
+     "uy": "moving * vy + ey / 0.2 s * k * go",
+     "up": "awake * max(after, err > 3 mm, wantup)",
+     "vf": "ux * cos(psi) + uy * sin(psi)",
+     "vl": "uy * cos(psi) - ux * sin(psi)",
+     "om": "vl / 57 mm",
+     "v": "vf - om * 37.8 mm",
+     "wa": "clamp((v - om * 51.2 mm) / 24 mm * 1 rad, -95 deg/s, 95 deg/s)",
+     "wb": "clamp((v + om * 51.2 mm) / 24 mm * 1 rad, -95 deg/s, 95 deg/s)"
+    },
+    "outputs": [
+     {
+      "motor": "right_wheel",
+      "speed": "wa",
+      "most": "0.034 N·m"
+     },
+     {
+      "motor": "left_wheel",
+      "speed": "0 deg/s - wb",
+      "most": "0.034 N·m"
+     },
+     {
+      "motor": "crank",
+      "to": "15.6 deg * up",
+      "speed": "60 deg/s",
+      "most": "0.15 N·m"
+     },
+     {
+      "change": "ink0",
+      "when": "s > 0.0286 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink1",
+      "when": "s > 0.0571 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink2",
+      "when": "s > 0.0857 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink3",
+      "when": "s > 0.1143 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink4",
+      "when": "s > 0.1429 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink5",
+      "when": "s > 0.1714 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink6",
+      "when": "s > 0.2000 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink7",
+      "when": "s > 0.2286 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink8",
+      "when": "s > 0.2571 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink9",
+      "when": "s > 0.2857 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink10",
+      "when": "s > 0.3143 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink11",
+      "when": "s > 0.3429 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink12",
+      "when": "s > 0.3714 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink13",
+      "when": "s > 0.4000 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink14",
+      "when": "s > 0.4286 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink15",
+      "when": "s > 0.4571 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink16",
+      "when": "s > 0.4857 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink17",
+      "when": "s > 0.5143 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink18",
+      "when": "s > 0.5429 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink19",
+      "when": "s > 0.5714 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink20",
+      "when": "s > 0.6000 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink21",
+      "when": "s > 0.6286 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink22",
+      "when": "s > 0.6571 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink23",
+      "when": "s > 0.6857 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink24",
+      "when": "s > 0.7143 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink25",
+      "when": "s > 0.7429 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink26",
+      "when": "s > 0.7714 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink27",
+      "when": "s > 0.8000 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink28",
+      "when": "s > 0.8286 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink29",
+      "when": "s > 0.8571 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink30",
+      "when": "s > 0.8857 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink31",
+      "when": "s > 0.9143 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink32",
+      "when": "s > 0.9429 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink33",
+      "when": "s > 0.9714 - 0.0001",
+      "opacity": 1
+     },
+     {
+      "change": "ink34",
+      "when": "s > 1.0000 - 0.0001",
+      "opacity": 1
+     }
+    ]
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "0.3 s",
+     "push": [
+      "button_cap",
+      "41.9 mm",
+      "-38.7 mm",
+      "54.3 mm"
+     ],
+     "force": [
+      "-0.19 N",
+      "0.17 N",
+      "-0.16 N"
+     ],
+     "hand": false,
+     "button": "Нарисовать"
+    }
+   ]
+  },
+  {
+   "title": "Пунктир",
+   "duration": "20 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "design": {
+    "flexible": [
+     "motor"
+    ],
+    "at": [
+     "-121.00 mm",
+     "-7.20 mm",
+     0
+    ],
+    "turn": [
+     0,
+     0,
+     "90 deg"
+    ]
+   },
+   "props": {
+    "dash0": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-75.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-69.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-62.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "dash1": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-50.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-44.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-37.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "dash2": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-25.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-19.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "-12.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "dash3": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "0.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "6.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "13.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "dash4": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "25.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "31.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "38.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    },
+    "dash5": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "ghost": true,
+     "fixed": true,
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "50.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "56.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ],
+        [
+         "63.00 mm",
+         "-45.00 mm",
+         "-0.25 mm"
+        ]
+       ],
+       "d": "1.8 mm",
+       "color": "#14161a",
+       "finish": "matte",
+       "ghost": true
+      }
+     ]
+    }
+   },
+   "camera": {
+    "from": [
+     "12 deg",
+     "15 deg"
+    ],
+    "at": [
+     "8 mm",
+     "-10 mm",
+     "42 mm"
+    ],
+    "span": "400 mm"
+   },
+   "electronics": {
+    "loop": {
+     "on": "if(rose(key > 0.05 N), 1, if(q >= 6, 0, on))",
+     "q": "if(rose(key > 0.05 N), 0, min(6, q + moving * dt * 22 mm/s / 25 mm))",
+     "awake": "max(on, awake)",
+     "after": "awake * not(on)",
+     "ph": "mod(q, 1)",
+     "wantup": "on * (ph > 0.52)",
+     "tx": "-75 mm + 25 mm * q + 45 mm * after",
+     "ty": "0 mm - 45 mm",
+     "vx": "22 mm/s",
+     "vy": "0 mm/s",
+     "ready": "if(wantup, cr > 14 deg, cr < 1 deg)",
+     "wait": "if(on, wait + dt, 0 s)",
+     "moving": "on * (wait > 0.8 s) * ready * (err < 3 mm)",
+     "px": "m.x",
+     "py": "m.y",
+     "psi": "h.heading - 90 deg",
+     "ex": "tx - px",
+     "ey": "ty - py",
+     "err": "sqrt(ex^2 + ey^2)",
+     "go": "awake * if(after, cr > 14 deg, if(err > 3 mm, cr > 14 deg, 1))",
+     "k": "min(1, 30 mm/s / max(err / 0.2 s, 1 mm/s))",
+     "ux": "moving * vx + ex / 0.2 s * k * go",
+     "uy": "moving * vy + ey / 0.2 s * k * go",
+     "up": "awake * max(after, err > 3 mm, wantup)",
+     "vf": "ux * cos(psi) + uy * sin(psi)",
+     "vl": "uy * cos(psi) - ux * sin(psi)",
+     "om": "vl / 57 mm",
+     "v": "vf - om * 37.8 mm",
+     "wa": "clamp((v - om * 51.2 mm) / 24 mm * 1 rad, -95 deg/s, 95 deg/s)",
+     "wb": "clamp((v + om * 51.2 mm) / 24 mm * 1 rad, -95 deg/s, 95 deg/s)"
+    },
+    "outputs": [
+     {
+      "motor": "right_wheel",
+      "speed": "wa",
+      "most": "0.034 N·m"
+     },
+     {
+      "motor": "left_wheel",
+      "speed": "0 deg/s - wb",
+      "most": "0.034 N·m"
+     },
+     {
+      "motor": "crank",
+      "to": "15.6 deg * up",
+      "speed": "60 deg/s",
+      "most": "0.15 N·m"
+     },
+     {
+      "change": "dash0",
+      "when": "q > 0 + 0.52",
+      "opacity": 1
+     },
+     {
+      "change": "dash1",
+      "when": "q > 1 + 0.52",
+      "opacity": 1
+     },
+     {
+      "change": "dash2",
+      "when": "q > 2 + 0.52",
+      "opacity": 1
+     },
+     {
+      "change": "dash3",
+      "when": "q > 3 + 0.52",
+      "opacity": 1
+     },
+     {
+      "change": "dash4",
+      "when": "q > 4 + 0.52",
+      "opacity": 1
+     },
+     {
+      "change": "dash5",
+      "when": "q > 5 + 0.52",
+      "opacity": 1
+     }
+    ]
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "0.3 s",
+     "push": [
+      "button_cap",
+      "41.9 mm",
+      "-38.7 mm",
+      "54.3 mm"
+     ],
+     "force": [
+      "-0.19 N",
+      "0.17 N",
+      "-0.16 N"
+     ],
+     "hand": false,
+     "button": "Нарисовать"
+    }
+   ]
+  }
+ ]
+}

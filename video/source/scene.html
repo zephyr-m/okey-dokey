@@ -1,0 +1,115 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:G;font-weight:400;src:url(geologica-cyrillic-400-normal.woff2);unicode-range:U+400-4FF}@font-face{font-family:G;font-weight:400;src:url(geologica-latin-400-normal.woff2);unicode-range:U+0-3FF,U+2000-20FF}@font-face{font-family:G;font-weight:600;src:url(geologica-cyrillic-600-normal.woff2);unicode-range:U+400-4FF}@font-face{font-family:G;font-weight:600;src:url(geologica-latin-600-normal.woff2);unicode-range:U+0-3FF,U+2000-20FF}body{margin:0}</style>
+<canvas id="o" width="1080" height="1350"></canvas><script src="data.js"></script>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module">
+import * as T from 'three';
+const W=1080,H=1350,out=document.getElementById('o').getContext('2d'),R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(W,H,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NoToneMapping;
+const S=new T.Scene(),BG='#f6ecda';S.background=null;const cam=new T.PerspectiveCamera(26,W/H,10,4000);cam.up.set(0,0,1);
+{const e=new T.Scene();e.background=new T.Color('#5a5a58');const L=(w,h,p,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color('#fff').multiplyScalar(i),side:T.DoubleSide}));m.position.set(...p);m.lookAt(0,0,0);e.add(m)};L(12,8,[-4,-3,11],4.5);L(2,12,[12,-4,4],5);L(3,10,[-12,-2,2],3);L(12,2,[0,-13,6],2.4);L(40,40,[0,0,-9],.9);S.environment=new T.PMREMGenerator(R).fromScene(e,.03).texture;S.environmentIntensity=.62}
+const sun=new T.DirectionalLight('#fffaf0',1.75);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=7;sun.shadow.bias=-.0006;sun.shadow.normalBias=.18;Object.assign(sun.shadow.camera,{left:-110,right:110,top:110,bottom:-110,near:50,far:900});S.add(sun,sun.target);
+const dec=(s,A)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new A(u.buffer)},G={};for(const[k,v]of Object.entries(D.g)){const g=new T.BufferGeometry(),p=dec(v.p,Float32Array);g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(dec(v.n,Float32Array),3));const n=p.length/3,raw=atob(v.i).length;g.setIndex(new T.BufferAttribute(dec(v.i,Uint32Array),1));G[k]=g}
+const metal=/motor|screw|nut|contact/,P={};
+for(const b of D.b){const m=new T.MeshPhysicalMaterial({color:b.c=='#121317'?'#1a1b1f':b.c=='#30343a'?'#474c54':b.c,roughness:metal.test(b.id)?.3:.4,metalness:metal.test(b.id)?.75:0,clearcoat:/elytra|visor|spot/.test(b.id)?.5:0,clearcoatRoughness:.2,side:T.DoubleSide});if(/^eye_[rl]$/.test(b.id)){m.emissive.set('#22cdea');m.emissiveIntensity=.18}if(b.id=='button_cap'){m.emissive.set('#ffe0a8');m.emissiveIntensity=0}if(/^(nut|contact)/.test(b.id))m.color.set('#dba53a');const o=new T.Mesh(G[b.s],m);o.castShadow=o.receiveShadow=true;o.matrixAutoUpdate=false;S.add(o);P[b.id]={o,M:new T.Matrix4().fromArray(b.m),id:b.id}}
+const all=Object.values(P),is=r=>all.filter(p=>r.test(p.id)).map(p=>p.id);
+
+const QRP=[0,8,7.17],HEAD=-2.9;
+const V=T.Vector3,Q=T.Quaternion,M4=T.Matrix4,cl=x=>Math.max(0,Math.min(1,x)),io=x=>{x=cl(x);return x*x*x*(x*(6*x-15)+10)},eo=x=>1-(1-cl(x))**3,mix=(a,b,k)=>a+(b-a)*k;
+for(const p of all){p.o.geometry.computeBoundingBox();const b=p.o.geometry.boundingBox.clone().applyMatrix4(p.M);p.c=b.getCenter(new V());p.R=b.getSize(new V()).length()/2}
+/* листик на брюшке */
+{const tx=await new T.TextureLoader().loadAsync('./leaf.png');tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=8;const g=new T.PlaneGeometry(25,25),m=new T.MeshPhysicalMaterial({map:tx,transparent:true,roughness:.6,emissive:'#fff',emissiveMap:tx,emissiveIntensity:.3,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});const o=new T.Mesh(g,m);o.receiveShadow=true;o.matrixAutoUpdate=false;S.add(o);const M=new M4().makeTranslation(...QRP).multiply(new M4().makeRotationX(Math.PI));P.qr={o,M,id:'qr',c:new V(...QRP),R:17};all.push(P.qr)}
+/* шестигранный ключ */
+const KM=new T.MeshPhysicalMaterial({color:'#8f979f',metalness:.85,roughness:.28}),key=new T.Group();{const hex=(l)=>{const g=new T.CylinderGeometry(1.15,1.15,l,6);g.rotateX(Math.PI/2);return g};const a=new T.Mesh(hex(20),KM);a.position.z=-10;const b=new T.Mesh(hex(46),KM);b.rotation.y=Math.PI/2;b.position.set(22,0,-20.5);const c=new T.Mesh(new T.SphereGeometry(1.3,12,10),KM);c.position.z=-20.2;key.add(a,b,c);key.traverse(o=>{o.castShadow=true});key.matrixAutoUpdate=false;S.add(key)}
+/* наборы: что сейчас в руках */
+const setOf=id=>/^button_cap|^button_keeper/.test(id)?'b':/^(elytra_right|spot_r|button_ring)/.test(id)?'r':/^(elytra_left|spot_l)/.test(id)?'l':/^(visor|eye_|led)/.test(id)?'v':/^(rim|ring|tyre)\[0/.test(id)?'w0':/^(rim|ring|tyre)\[1/.test(id)?'w1':'c';
+for(const p of all)p.g=setOf(p.id);
+const B=[-.623,.559,-.547],Er=[-.284,.908,-.308],El=[.284,.908,-.308],Z=[0,0,1],N=[0,0,-1];
+const SR={1:[-.158,-.379,-.912],2:[-.672,.114,-.732],3:[-.436,-.641,-.632],4:[-.24,.393,-.888],5:[-.439,-.232,-.868]},SL={1:[.499,.356,-.79],2:[.693,-.397,-.602],3:[.066,-.382,-.922],4:[.359,-.612,-.705],5:[.272,.194,-.943]};
+/* [деталь, откуда, сколько секунд, подпись, что в руках, настройки] */
+const L=[
+[1,'nut_m3',Z,2.7,'Гайка для лючка','c'],[1,'contact_plus',Z,2.3,'Контакт +','c'],[1,'contact_minus',Z,2.1,'Контакт − с пружиной','c'],
+[1,'carriage',Z,2.5,'Каретка маркера','c'],[1,'horn',[0,-1,.5],2,'Качалка сервы','c'],[1,'servo',[0,-1,0],3,'Серва. До щелчка','c',{sl:[11.25,0,0]}],
+[1,'latch',[.623,-.559,.547],2.4,'Кнопка с фиксацией','c'],[1,'rgb',B,1.9,'Цветной светодиод','c'],[1,'charge_led',B,1.8,'Огонёк зарядки','c'],
+[1,'motor[0]',Z,3,'Мотор. Без винтов','c',{sl:[-2.2,0,0]}],[1,'motor[1]',Z,2.6,'Второй мотор','c',{sl:[2.2,0,0]}],
+[1,'guard',Z,2.1,'Плата защиты','c'],[1,'driver[1]',Z,2,'Драйвер мотора','c'],[1,'driver[0]',Z,1.8,'Второй драйвер','c'],[1,'shield',Z,1.8,'Изоляция между ними','c'],[1,'esp32',Z,2.3,'ESP32, мозг','c'],[1,'power',[0,1,0],2.6,'Плата зарядки, USB-C','c'],
+[2,'button_cap',B,2.4,'Мягкая кнопка','b',{base:'button_ring'}],[2,'button_keeper',B,2,'Колечко держит её изнутри','b'],
+[2,'button_ring',B,2.8,'Родинка встаёт в крыло','r',{base:'elytra_right',with:['button_cap','button_keeper']}],
+...[2,3,5,1,4].map((n,i)=>[2,'spot_r'+n,SR[n],i?1.55:2.1,'Пятна вставляются изнутри','r']),
+...[2,4,1,5,3].map((n,i)=>[2,'spot_l'+n,SL[n],i?1.4:2.2,'Второе крыло','l',i?{}:{base:'elytra_left'}]),
+[2,'eye_r',Er,2.4,'Глаз','v',{base:'visor'}],[2,'eye_l',El,1.7,'Второй глаз','v'],[2,'eye_ring_r',Er,1.9,'Кольцо вокруг глаза','v'],[2,'eye_ring_l',El,1.5,'Кольцо вокруг глаза','v'],[2,'led[0]',Er,1.8,'Свет за глазом','v'],[2,'led[1]',El,1.5,'Свет за глазом','v'],
+[2,'visor',[0,-1,0],3,'Лицо','c',{with:['eye_r','eye_l','eye_ring_r','eye_ring_l','led[0]','led[1]']}],
+[2,'seam_strip',[-1,0,0],2.2,'Планка шва','c'],[2,'elytra_right',[1,0,0],3,'Правое крыло','c',{with:['button_ring','button_cap','button_keeper',...[1,2,3,4,5].map(n=>'spot_r'+n)]}],
+[2,'elytra_left',[-1,0,0],2.8,'Левое крыло','c',{with:[1,2,3,4,5].map(n=>'spot_l'+n)}],
+[2,'sole',N,2.9,'Подошва','c'],[2,'screw_m3x8[4]',N,3.3,'Винт под ключ 2 мм','c',{tw:5}],[2,'screw_m3x8[5]',N,2.3,'Два держат лицо','c',{tw:5}],...[2,0,1,3].map(n=>[2,`screw_m3x8[${n}]`,N,2,'Четыре держат крылья','c',{tw:5}]),
+[3,'ring[0]',[1,0,0],2.1,'Голубое кольцо','w0',{base:'rim[0]'}],[3,'tyre[0]',[1,0,0],2.2,'Шина','w0'],[3,'rim[0]',[1,0,0],2.6,'Колесо на вал','c',{with:['ring[0]','tyre[0]']}],[3,'rim[1]',[-1,0,0],2.4,'Второе колесо','c',{with:['ring[1]','tyre[1]']}],
+[3,'cell',N,3,'Аккумулятор. Плюс к плюсу','c'],[3,'hatch',N,3,'Лючок. Сначала язычки','c',{tilt:1}],[3,'screw_m3x8[6]',N,2.8,'Седьмой винт, последний','c',{tw:5}],[3,'qr',N,2.4,'Листик на брюшко','c'],
+[3,'marker',Z,3,'Маркер','c']];
+let t0=4;const EV=[];let prev='';for(const[ph,id,dir,dur,name,set,o={}]of L){const p=P[id],sw=prev&&prev!=set;if(sw)t0+=.55;EV.push({ph,id,p,d:new V(...dir).normalize(),a:t0,b:t0+dur,dur,name,set,o,sw});prev=set;t0+=dur}
+const z0=t0,DUR=z0+9.2;window.DUR=DUR;window.EVN=EV.length;
+/* когда деталь появляется в каждом наборе */
+const joined={};/* id -> событие, которым она пришла в основную сборку */
+EV.forEach((e,i)=>{e.i=i;const w=[e.id,...(e.o.with||[])];for(const k of w)(joined[k]??={})[e.set]=i;if(e.o.base)(joined[e.o.base]??={})[e.set]=-1});joined.core={c:-1};
+/* в наборе set к моменту события i: кто уже стоит */
+const placed=(set,i)=>all.filter(p=>{const j=joined[p.id]?.[set];return j!==undefined&&j<i}).map(p=>p.id);
+const Lp=e=>e.o.tw?17:e.id=='qr'?22:e.id=='marker'?62:/visor|elytra/.test(e.id)?62:e.id=='sole'?46:/rim/.test(e.id)?48:Math.max(20,Math.min(44,e.p.R*1.15+10));
+/* где деталь на пути: k от 0 (показали) до 1 (села) */
+const path=(e,k)=>{const L=Lp(e),m=new M4();if(e.o.tilt){const s=1-io((k-.62)/.38),v=L*(1-io(k/.64));return m.makeTranslation(0,-29+3.3*s,9.5-6.3*s-v).multiply(new M4().makeRotationX(-18*s*Math.PI/180)).multiply(new M4().makeTranslation(0,29,-9.5))}if(e.o.sl){const h=io((k-.6)/.4),v=L*(1-io(k/.62));m.makeTranslation(e.d.x*v-e.o.sl[0]*(1-h),e.d.y*v-e.o.sl[1]*(1-h),e.d.z*v)}else{const v=L*(1-k);m.makeTranslation(e.d.x*v,e.d.y*v,e.d.z*v)}return m};
+/* выбор ракурса: с какой стороны деталь и место видно лучше всего */
+const pcam=new T.PerspectiveCamera(20,1,5,3000),RT=new T.WebGLRenderTarget(72,72),wht=new T.MeshBasicMaterial({color:'#fff',side:T.DoubleSide}),blk=new T.MeshBasicMaterial({color:'#000',side:T.DoubleSide}),buf=new Uint8Array(72*72*4),cnt=()=>{R.readRenderTargetPixels(RT,0,0,72,72,buf);let n=0;for(let i=0;i<buf.length;i+=4)if(buf[i]>127)n++;return n};
+const half=e=>e.o.tw?27:e.id=='qr'?34:/visor|elytra/.test(e.id)?108:/rim/.test(e.id)?76:e.id=='marker'?100:/^(cell|hatch)/.test(e.id)?70:e.id=='sole'?92:/motor|servo|esp|power|driver|shield|guard|carriage/.test(e.id)?58:/spot|sign|eye|button|ring|tyre/.test(e.id)?48:40;
+const choose=saved=>{const old=all.map(p=>[p,p.o.material,p.o.visible]);key.visible=false;const env=S.environment,sh=R.shadowMap.enabled;R.shadowMap.enabled=false;R.setClearColor(0,1);let last=new V(.45,-.75,.5).normalize();
+ for(const e of EV){const who=new Set([e.id,...(e.o.with||[])]),st=new Set(placed(e.set,e.i));let best=-9,bd=last;const cand=[];for(let el=-64;el<=68;el+=12)for(let az=0;az<360;az+=20)cand.push(new V(Math.cos(az*.017453)*Math.cos(el*.017453),Math.sin(az*.017453)*Math.cos(el*.017453),Math.sin(el*.017453)));
+  for(const d of cand){const c=Math.abs(d.dot(e.d)),toward=d.dot(e.d);if(toward<-.25)continue;/* не из-за спины детали */ let sc=0;const ks=[1,.72,.3],w=[.5,.3,.2];
+   for(let q=0;q<3;q++){const F=path(e,ks[q]),ctr=e.p.c.clone().applyMatrix4(F);pcam.position.copy(ctr).addScaledVector(d,e.p.R*5.8+60);pcam.up.set(0,0,1);pcam.fov=2*Math.atan(e.p.R*1.15/(e.p.R*5.8+60))*57.3;pcam.near=4;pcam.updateProjectionMatrix();pcam.lookAt(ctr);
+    for(const p of all){const me=who.has(p.id);p.o.visible=me;if(me){p.o.material=wht;p.o.matrix.copy(F).multiply(p.M)}}R.setRenderTarget(RT);R.clear();R.render(S,pcam);const full=cnt()||1;
+    for(const p of all)if(st.has(p.id)){p.o.visible=true;p.o.material=blk;p.o.matrix.copy(p.M)}R.clear();R.render(S,pcam);sc+=w[q]*cnt()/full}
+   const ang=Math.acos(cl(c))*57.3,A=1-Math.min(1,Math.abs(ang-(e.o.tw?52:50))/50);/* под углом к ходу детали */
+   const s=sc*1.5+A*.55+.32*d.dot(last)-.1*Math.abs(d.z-.35);if(s>best){best=s;bd=d;e.vis=sc}}
+  e.dir=bd.clone();last=bd}
+ for(const[p,m,v]of old){p.o.material=m;p.o.visible=v}R.setRenderTarget(null);R.setClearColor(0,0);R.shadowMap.enabled=sh;return EV.map(e=>[e.id,+e.vis.toFixed(2),e.dir.toArray().map(v=>+v.toFixed(3))])};
+window.views=null;try{const v=await(await fetch('views.json')).json();if(v.length==EV.length){v.forEach((x,i)=>EV[i].dir=new V(...x[2]));window.views=v}}catch{}if(!window.views)window.views=choose();
+/* камера-руки */
+const quat=(d,up=new V(0,0,1))=>{const m=new M4().lookAt(d,new V(),up);return new Q().setFromRotationMatrix(m)};
+const KF=[];const kf=(t,dir,at,h)=>KF.push({t,q:quat(dir.clone().normalize()),at:at.clone(),h});
+const HERO=new V(.5,-.8,.42),MID=new V(0,8,36);kf(-1,HERO,MID,116);kf(1.8,HERO,MID,108);
+for(const e of EV){const mnt=e.p.c.clone(),mid=mnt.clone().addScaledVector(e.d,Lp(e)*.42),h=half(e);kf(e.a+.02+(e.sw?.1:0),e.dir,mid,h*1.06);kf(e.a+e.dur*.5,e.dir,mnt.clone().addScaledVector(e.d,Lp(e)*.22),h);kf(e.b-.42,e.dir,mnt,h*.97)}
+kf(z0+.7,new V(.62,-.62,.52),new V(16,-14,40),84);kf(z0+1.9,new V(.62,-.62,.52),new V(16,-14,40),80);kf(z0+3,HERO,MID,116);kf(z0+5.6,new V(-.35,-.85,.5),MID,116);kf(DUR,new V(.42,-.85,.45),MID,116);
+const camAt=t=>{let i=0;while(i<KF.length-2&&KF[i+1].t<=t)i++;const a=KF[i],b=KF[i+1],k=io((t-a.t)/(b.t-a.t)),q=a.q.clone().slerp(b.q,k),turn=a.q.angleTo(b.q);return{q,at:a.at.clone().lerp(b.at,k),h:mix(a.h,b.h,k)*(1+.16*Math.sin(Math.PI*k)*Math.min(1,turn/1.2))}};
+const seat=e=>e.a+e.dur*(e.o.tw?.8:.74);window.HITS=EV.map(e=>[seat(e),e.o.tw?2:e.o.sl||/seam|visor|elytra|rim|hatch|servo|sole/.test(e.id)?1:0,e.id,e.o.tw?e.a+e.dur*.4:0]).concat([[z0+1.35,3,'btn',0]]);
+const CG=P.core.o.geometry.attributes.position,C0=CG.array.slice(),FI=[[],[]];for(let i=0;i<C0.length;i+=3){const x=C0[i],y=C0[i+1],z=C0[i+2],q=Math.abs(x);if(q>14.3&&q<19.5&&y>11.5&&y<19.65&&z>13)FI[x>0?0:1].push(i)}
+let was=[0,0];const flex=(f)=>{for(const j of[0,1])if(was[j]!=f[j]){for(const i of FI[j])CG.array[i]=C0[i]-(j?-1:1)*f[j]*((C0[i+2]-11.8)/25.2)**1.4;was[j]=f[j];CG.needsUpdate=true}};
+const rnd=i=>{const x=Math.sin(i*127.1+3)*43758.5;return x-Math.floor(x)};
+window.frame=t=>{flex([0,0]);for(const p of all)p.o.visible=false;key.visible=false;
+ const w=.9*Math.sin(t*.83)+.5*Math.sin(t*1.37+1),c=camAt(t);const q=c.q.clone().multiply(new Q().setFromEuler(new T.Euler(.011*Math.sin(t*.71+2),.016*w,.007*Math.sin(t*.93))));
+ const r=c.h/(Math.tan(13*Math.PI/180)*W/H),right=new V(1,0,0).applyQuaternion(q);
+ const show=(id,F)=>{const p=P[id];p.o.visible=true;p.o.matrix.copy(F).multiply(p.M)};
+ let i=EV.findIndex(e=>t<e.b),e=EV[i<0?EV.length-1:i],I=new M4();
+ if(t<4){const k=io((t-1.7)/1.7),sh=new Set(all.map(p=>p.id));for(const p of all){const dv=p.c.clone().sub(new V(0,0,30));if(p.id!='core'&&k<1){const f=k*k*330/(dv.length()+24);const rz=new M4().makeTranslation(dv.x*f,dv.y*f,dv.z*f);show(p.id,rz)}else if(p.id=='core')show('core',I)}}
+ else if(i>=0){/* смена того, что в руках */
+  const slide=(set,x,j)=>{const F=new M4().makeTranslation(right.x*x,right.y*x,right.z*x);for(const id of placed(set,j))show(id,F)};
+  if(e.sw&&t<e.a+.12){const k=io((t-(e.a-.62))/.72),pe=EV[i-1];slide(pe.set,-c.h*2.9*k,i);slide(e.set,c.h*2.9*(1-k),i)}
+  else{const nx=EV[i+1];const hit=t-seat(e),jolt=hit>0?.55*Math.exp(-hit*16)*Math.sin(hit*70):0,F=new M4().makeTranslation(-e.d.x*jolt,-e.d.y*jolt,-e.d.z*jolt);for(const id of placed(e.set,i))show(id,F);
+   const u=(t-e.a)/e.dur;let k,ap=io((u+.02)/.2);
+   if(e.o.tw){k=u<.36?.42*io((u-.08)/.26):.42+.58*cl((u-.38)/.42)}else{k=u<.5?.55*io((u-.14)/.34):.55+.45*(1-(1-cl((u-.5)/.24))**2.2)}
+   if(/^motor/.test(e.id)){const v=Lp(e)*(1-io(k/.62)),h=io((k-.6)/.4),f=2.3*(1-h)*cl((25-v)/9);flex(e.id=='motor[0]'?[f,0]:[0,f])}
+   const G=path(e,k),h=cl(1-(u-.02)/.44),ax=new V(rnd(i)-.5,rnd(i+9)-.5,rnd(i+17)-.5).normalize(),tilt=new Q().setFromAxisAngle(ax,.55*h*h*(e.o.tw?.7:1)*(e.id=='qr'?.5:1)),ctr=e.p.c.clone();
+   const app=(1-ap)*c.h*1.5,dn=new V(.55,-1,0).applyQuaternion(q);
+   const pose=F.clone().multiply(new M4().makeTranslation(dn.x*app,dn.y*app,dn.z*app)).multiply(G).multiply(new M4().makeTranslation(...ctr)).multiply(new M4().makeRotationFromQuaternion(tilt));
+   if(e.o.tw){const a=-cl((u-.38)/.42)*e.o.tw*Math.PI*2;pose.multiply(new M4().makeRotationZ(a));key.visible=u>.2&&u<.99;const off=(1-io((u-.2)/.16))*46+io((u-.86)/.12)*60;const hz=-e.p.R*.0;key.matrix.copy(pose).multiply(new M4().makeTranslation(0,0,HEAD-off))}
+   pose.multiply(new M4().makeTranslation(-ctr.x,-ctr.y,-ctr.z));if(u>-.02)for(const id of[e.id,...(e.o.with||[])])show(id,pose)}}
+ else{for(const p of all)show(p.id,I);const s=io((t-z0-1.15)/.2);show('button_cap',new M4().makeTranslation(...B.map(v=>v*1.5*s)))}
+ const on=t<4?1:io((t-z0-1.35)/.3),br=t>z0+2.2?.66+.34*Math.cos((t-z0-2.2)*2.4):1;P.button_cap.o.material.emissiveIntensity=on*1.15*br;for(const x of['eye_r','eye_l'])P[x].o.material.emissiveIntensity=.18+on*.8;
+ cam.quaternion.copy(q);cam.position.copy(c.at).add(new V(0,0,r).applyQuaternion(q));cam.near=Math.max(4,r-420);cam.far=r+900;cam.updateProjectionMatrix();cam.setViewOffset(W,H,0,-46,W,H);
+ sun.position.copy(c.at).add(new V(-150,240,300).applyQuaternion(q));sun.target.position.copy(c.at);const sc=Math.max(70,c.h*1.5);Object.assign(sun.shadow.camera,{left:-sc,right:sc,top:sc,bottom:-sc});sun.shadow.camera.updateProjectionMatrix();
+ {const base=quat(new V(.45,-.75,.5)),rel=q.clone().multiply(base.invert());S.environmentRotation.setFromQuaternion(rel.invert())}
+ /* фон: мягкий круг, в котором всё происходит */
+ const gx=W/2,gy=H/2+46,g=out.createRadialGradient(gx,gy,120,gx,gy,760);g.addColorStop(0,'#fffaf0');g.addColorStop(.42,'#f9efdc');g.addColorStop(1,'#efdfc2');out.fillStyle=g;out.fillRect(0,0,W,H);
+ R.render(S,cam);out.drawImage(R.domElement,0,0);
+ const K='#17150f',tx=(s,x,y,sz,w=600,al=1)=>{if(al<=0)return;out.globalAlpha=al;out.fillStyle=K;out.font=`${w} ${sz}px G`;out.textAlign='left';out.letterSpacing=(-sz*.035)+'px';out.fillText(s,x,y);out.globalAlpha=1};
+ if(t>3.4){const sg=out.createLinearGradient(0,0,0,340);sg.addColorStop(0,'rgba(243,230,205,1)');sg.addColorStop(.66,'rgba(245,233,210,.94)');sg.addColorStop(1,'rgba(247,237,218,0)');out.globalAlpha=io((t-3.4)/.4);out.fillStyle=sg;out.fillRect(0,0,W,340);out.globalAlpha=1}
+ if(t<3.4){const al=1-io((t-1.6)/.5);tx('Собираем',72,170,104,600,al);tx('Коровку',72,276,104,600,al)}
+ else if(t<z0+.15){const al=io((t-3.5)/.4)*(1-io((t-z0+.15)/.3)),ph=['Нутро','Крылья и лицо','Колёса и питание'];[1,2,3].forEach((f,j)=>{const l=EV.filter(x=>x.ph==f),k=cl((t-l[0].a)/(l.at(-1).b-l[0].a)),x=72+j*318;out.globalAlpha=al;out.fillStyle='#17150f22';out.beginPath();out.roundRect(x,74,300,12,6);out.fill();if(k>0){out.fillStyle=K;out.beginPath();out.roundRect(x,74,Math.max(12,300*k),12,6);out.fill()}out.globalAlpha=1});
+  tx(`Фаза ${e.ph} из 3. ${ph[e.ph-1]}`,72,142,34,400,al*.72);let j=e.i;while(j&&EV[j-1].name==e.name)j--;const k=io((t-EV[j].a+(EV[j].sw?.3:0))/.3);tx(e.name,72,214,60,600,al*k);if(e.id=='power'||/driver|guard/.test(e.id))tx('Провода в ролике не показаны',72,1290,30,400,al*.65)}
+ else{tx('Нажал. Проснулась',72,190,84,600,io((t-z0-.5)/.4)*(1-io((t-z0-3)/.4)));const m=io((t-z0-4)/.5);tx('Семь винтов. Один ключ',72,176,72,600,m);tx('okey-dokey.saltic.dev',72,1290,38,400,m*.8)}
+};
+await Promise.all([document.fonts.load('600 60px G','Ко a'),document.fonts.load('400 60px G','Ко a')]);frame(0);window.ready=1;
+</script>

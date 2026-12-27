@@ -1,0 +1,12 @@
+partdown 3
+part "Кольцо колеса" {
+  material "PLA"
+  color "#22cdea"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLA"), material "Resin" (density: 1180 kg/m3)
+  // Держится между диском и шиной.
+  sketch band_view on xz { band = rect(12 mm, 1.2 mm, center: [0.2 mm, 17.9 mm], corner: 0.25 mm) }
+  band = revolve(band_view, axis: x)
+  frame print_bed = place(origin: [6.2 mm, 0, 0], z: [1, 0, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

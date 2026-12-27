@@ -1,0 +1,21 @@
+partdown 3
+part "Сервопривод SG90" {
+  mass 9 g
+  color "#2f7fe0"
+  bought
+  designation "SG90 с качалками и винтами"
+  sketch body_view on yz(-9 mm) { body = rect(12.2 mm, 22.7 mm, center: [-34.4 mm, 29.55 mm]) }
+  body = extrude(body_view, 22.7 mm)
+  sketch ears_view on yz(-4.7 mm) { ears = rect(11.8 mm, 32.2 mm, center: [-34.4 mm, 29.55 mm]) }
+  ears = extrude(ears_view, 2.5 mm)
+  sketch gear_view on yz(-13 mm) { gear = circle(d: 11.8 mm, center: [-34.4 mm, 35 mm]) }
+  gear = extrude(gear_view, 5 mm)
+  sketch spline_view on yz(-16 mm) { tip = circle(d: 4.6 mm, center: [-34.4 mm, 35 mm]) }
+  spline = extrude(spline_view, 5 mm)
+  sketch holes_view on yz(-2 mm) { holes = repeat(circle(d: 2 mm), at: [[-34.4 mm, 15.55 mm], [-34.4 mm, 43.55 mm]]) }
+  holes = cut(holes_view, depth: 3 mm)
+  color gear "#f2f2f0"
+  color spline "#f2f2f0"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame shaft = place(origin: [-15 mm, -34.4 mm, 35 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

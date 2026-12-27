@@ -1,0 +1,11 @@
+partdown 3
+part "Нутро" {
+  material "PETG"
+  color "#8a929b"
+  made by print(walls: 4, infill: 30, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+  // Одна деталь держит всё: моторы, платы, серву, аккумулятор и выключатель. Под носом гладкая пятка. Размеры плат типовые.
+  body = import("core_shape.stl")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0 mm, -35 mm, 0 mm], z: [0, 0, 1])
+}

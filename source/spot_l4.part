@@ -7,5 +7,5 @@ part "Пятно слева 4" {
   // Вставляется изнутри крыла: бортик шире отверстия. Снаружи пятно прежнее.
   inlay = import("spot_l4_shape.stl")
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(origin: [-24.84 mm, 44.51 mm, 64.88 mm], z: [0.37281, -0.56279, -0.73775])
+  frame print_bed = place(origin: [-29.15 mm, 49.60 mm, 67.70 mm], z: [0.37281, -0.56279, -0.73775])
 }
