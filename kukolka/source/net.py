@@ -12,8 +12,8 @@ for i,f in enumerate(F):
 def area(i):t=V[F[i]];return np.linalg.norm(np.cross(t[1]-t[0],t[2]-t[0]))/2
 # вырезы: выпуклые призмы, срезаемые из граней (список плоскостей n·p<=d)
 def box(x0,x1,y0,y1,z0,z1):return [((1,0,0),x1),((-1,0,0),-x0),((0,1,0),y1),((0,-1,0),-y0),((0,0,1),z1),((0,0,-1),-z0)]
-def cylx(s,r=27.5,n=40):return [((0,math.cos(a),math.sin(a)),r+11*math.cos(a)+24*math.sin(a)) for a in np.arange(n)*2*math.pi/n]+[((-s,0,0),-34)]
-CUTS=[cylx(1),cylx(-1),box(-37.8-7.1,-37.8+7.1,-46-7.1,-46+7.1,0,60),box(5.5,20.5,40,80,12.5,22),box(-47.6,-27.9,-57,-20,0,12.5)]
+def cylx(s,r=27.5,n=40):return [((0,math.cos(a),math.sin(a)),r+25.4*math.cos(a)+24*math.sin(a)) for a in np.arange(n)*2*math.pi/n]+[((-s,0,0),-34)]
+CUTS=[cylx(1),cylx(-1),box(-37.8-7.1,-37.8+7.1,-46-7.1,-46+7.1,0,60),box(5.5,20.5,50,90,12.5,22),box(-47.6,-27.9,-57,-20,0,12.5)]
 def clip(P,pl):
     for n,d in pl:
         n=np.array(n,float);Q=[]
