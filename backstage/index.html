@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Backstage | Okey-Dokey</title><meta name="description" content="Как растёт робот Okey-Dokey: этапы и даты.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#ffc31c;--ink:#17150f;--soft:#5f594c;--paper:#f8f3e9;--white:#fffdf8;--cy:#19bfdc;--pad:clamp(20px,5vw,76px);--r:28px}
+*{box-sizing:border-box;margin:0;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:350 17px/1.5 Geologica,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1.03;text-wrap:balance}h1{font-size:clamp(42px,5vw,80px)}h2{font-size:clamp(36px,5vw,76px)}h3{font-size:clamp(25px,2.3vw,34px)}
+p{text-wrap:pretty}a{color:inherit}img{display:block;width:100%;height:auto}button,input{font:inherit;color:inherit}
+.big{font-size:clamp(18px,1.6vw,23px);line-height:1.42;max-width:30em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:28px;background:var(--ink);color:#fff;text-decoration:none;border:0;cursor:pointer;font-weight:500;transition:transform .15s,background .15s}
+.btn:hover{background:#3a3423}.btn:active{transform:scale(.97)}.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.line:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+section{padding:clamp(72px,9vw,150px) var(--pad)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:22px var(--pad);background:var(--white)}.top b{font-weight:600;font-size:21px;letter-spacing:-.03em}.top b a{text-decoration:none}.top span{color:var(--soft);margin-right:auto}.top>a{min-height:44px;display:flex;align-items:center;text-underline-offset:6px}
+.road{padding-top:clamp(36px,5vw,72px)}body{background:var(--white)}footer{background:var(--y);padding:26px var(--pad) 44px;display:grid;gap:8px;font-size:15px;border-top:2px solid var(--ink)}footer b{font-weight:600;font-size:21px;letter-spacing:-.03em}footer p{max-width:62em}</style>
+<header class="top"><b><a href="../">okey-dokey</a></b><span>backstage</span><a href="../">На&nbsp;главную</a></header>
+<style>
+/* этапы: пройденное сплошной линией, впереди точки. Этап закрыт: перенести его в .done, Коровку (.now) поставить к следующему */
+.road{overflow:hidden;background:var(--white)}
+.road .t{display:grid;grid-template-columns:1.1fr 1fr;gap:20px clamp(28px,6vw,96px);align-items:end}
+.road .big{font-size:clamp(18px,1.6vw,23px);line-height:1.42;max-width:28em}
+.road ol{list-style:none;padding:0;display:grid;--g:clamp(18px,2vw,32px);gap:0 var(--g);position:relative}
+.road .y{font-weight:600;font-size:22px;letter-spacing:-.03em;margin:clamp(40px,5vw,72px) 0 18px}
+.road .done{grid-template-columns:repeat(4,1fr)}.road .next{grid-template-columns:1.35fr repeat(4,1fr);margin-top:0;}.road .next{padding-top:170px}
+.road li{position:relative;padding-top:0}
+.road li>img:not(.bot){display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;margin-bottom:26px}
+.road time{display:block;font-weight:500;font-size:15px;color:var(--soft);margin:22px 0 6px}.road h3{font-size:clamp(20px,1.75vw,26px);margin-bottom:8px}.road p{color:var(--soft);text-wrap:pretty}.road .big{color:var(--ink)}
+.road i{position:relative;width:100%!important;background:none!important;box-shadow:none!important;z-index:2;display:block;width:22px;height:22px;border-radius:50%;}
+.road i b{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--ink);z-index:2}
+.road .done li>i::before{content:"";position:absolute;top:9px;left:0;height:4px;width:140vw;background:var(--ink);z-index:-1}
+.road .done li:first-child>i::before{left:0}.road .done li:not(:last-child)>i::before{width:calc(100% + 40vw)}
+.road .next i b{background:var(--white);box-shadow:inset 0 0 0 4px var(--ink)}
+.road .next li>i::before{content:"";position:absolute;top:9px;left:22px;width:calc(100% + var(--g) - 22px);height:4px;background:radial-gradient(circle,var(--ink) 2px,#0000 2.4px) 0 0/14px 4px}.road .next li{container-type:normal}.road .next li:last-child>i::before{display:none}
+.road .now i b{display:none}.road .now>i::before{left:40px!important}
+.road .now>i::after{content:"";position:absolute;top:9px;left:-100vw;width:calc(100vw + 40px);height:4px;background:var(--ink)}
+.road .now{--pen:40px}.road .bot{position:absolute;z-index:3;width:340px;max-width:none;top:-184px;left:-32px}
+.road .now time{color:var(--ink)}.road .now h3{font-size:clamp(24px,2.3vw,34px)}
+.road .foot{margin-top:clamp(36px,4vw,56px);color:var(--soft);font-size:15px}
+@media(max-width:1000px){.road .t{grid-template-columns:1fr}.road .done,.road .next{grid-template-columns:1fr}.road .next{padding-top:0}
+.road li{padding:0 0 34px 44px}.road i{position:absolute;left:0;top:2px}.road time{margin-top:0}.road li>img:not(.bot){margin-bottom:16px}
+.road li>i::before,.road .now>i::after{display:none!important}
+.road li::before{content:"";position:absolute;left:9px;top:8px;bottom:-8px;width:4px;background:var(--ink)}
+.road .next li::before{background:radial-gradient(circle,var(--ink) 2px,#0000 2.4px) 0 0/4px 14px}.road .next li:last-child::before{display:none}
+.road .now{padding-top:0!important}.road .now .bot{position:relative;left:-38px;top:auto;width:300px;display:block;margin:-30px 0 -6px}.road .now i b{display:block;background:var(--y)}}
+.road .btn{gap:12px;margin-top:20px;padding:0 28px 0 22px}.road .btn[hidden]{display:none}.road .btn svg{width:22px}
+</style>
+<section class="road" id="etapy"><div class="t"><h1>Где мы сейчас</h1><div><p class="big">Коровка нарисована, собрана и&nbsp;проверена в&nbsp;3D. Дальше картон, пластик и&nbsp;первое настоящее «Привет».</p><a class="btn" id="tg" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11.5 21 4l-3.2 16-6-4.6-3 3.1-.6-5.2L21 4"/></svg>Следить в Telegram</a></div></div>
+<div class="y">2026</div><ol class="done"><li><img src="1.webp" alt="Первый набросок: белый жук с маркером" width="900" height="675"><i><b></b></i><time>25 декабря</time><h3>Идея</h3><p>Робот, который рисует обычным маркером</p></li><li><img src="2.webp" alt="Куколка: каркас и гранёный корпус из картона" width="900" height="675"><i><b></b></i><time>25 декабря</time><h3>Концепт</h3><p>Божья коровка в&nbsp;двух версиях: пластик и&nbsp;картон</p></li><li><img src="3.webp" alt="Коровка, коробка и книжечка" width="900" height="675"><i><b></b></i><time>25–27 декабря</time><h3>Дизайн</h3><p>Форма, коробка, книжечка</p></li><li><img src="4.webp" alt="Все детали Коровки, разложенные по порядку" width="900" height="675"><i><b></b></i><time>26–27 декабря</time><h3>Цифровой прототип</h3><p>Собрали и&nbsp;проверили в&nbsp;3D: детали не&nbsp;пересекаются, маркер поднимается, рисунок выходит</p></li></ol><div class="y">2027</div><ol class="next"><li class=now><i><b></b></i><img class="bot" src="korovka.webp" alt="" width="680" height="483"><time>≈ конец января</time><h3>Живой прототип: Куколка</h3><p>Склеить из&nbsp;картона и&nbsp;написать первое «Привет»</p></li><li><i><b></b></i><time>≈ конец февраля</time><h3>Живой прототип: Коровка</h3><p>Напечатать корпус и&nbsp;пересадить начинку</p></li><li><i><b></b></i><time>≈ начало марта</time><h3>Испытания</h3><p>Защёлки, баланс, питание, точность линии</p></li><li><i><b></b></i><time>≈ 20-е числа марта</time><h3>Предзаказ</h3><p>Приложение, инструкция, цена</p></li><li><i><b></b></i><time>≈ конец апреля</time><h3>Выпуск</h3><p>Коровка едет к&nbsp;людям</p></li></ol><p class="foot">≈ значит прогноз: так будет, если всё пойдёт хорошо.</p></section><script>const TG='';/* ссылка на Telegram-канал: пока пусто, кнопка спрятана */if(TG){const b=document.getElementById('tg');b.href=TG;b.hidden=false}</script>
+<footer><b>okey-dokey</b><p>Робот готовится к&nbsp;выпуску, даты с&nbsp;«≈» могут сдвинуться.</p></footer>
+</body></html>
